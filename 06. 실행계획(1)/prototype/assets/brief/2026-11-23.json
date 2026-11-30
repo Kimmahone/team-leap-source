@@ -1,0 +1,1183 @@
+{
+ "id": "2026-11-23",
+ "no": 13,
+ "from": "2026-11-23",
+ "to": "2026-11-29",
+ "period": "11. 23.(월) ~ 11. 29.(일)",
+ "title": "지방교육재정교부금 개편 대응과 폐교·소규모 학교의 시도별 정책 동향",
+ "lead": "이번 주에는 지방교육재정교부금 개편안에 반대하는 시·도교육감들의 총력 대응과 함께 농산어촌 교육재정 축소에 대한 우려가 집중적으로 제기되었습니다. 폐교 부지 활용 및 수련·교육 공간 전환, 지역 커뮤니티 조성 등 폐교 재활용을 둘러싼 도의회와 지자체의 논의도 활발히 이어졌습니다. 경남과 대구 등 타 시·도에서는 학령인구 감소에 따른 학교 통폐합 과정에서 주민 의견 수렴 및 거점 학교 구상이 주요 이슈로 떠올랐습니다.",
+ "leadArticles": [
+  "a17x5ol0",
+  "a1gajozi",
+  "aterm86",
+  "aa30i58"
+ ],
+ "takeaways": [
+  "지방교육재정교부금 개편안(학령인구 반영률 하향 요구)에 대한 전국 시·도교육감 공동 대응 격화",
+  "폐교 부지를 지자체 청년 정주 지원, 주민 복합문화공간, 대안교육 인프라로 전환하려는 시도 확산",
+  "소규모 학교 통폐합 및 과밀·소규모 격차 해소를 위한 지역 맞춤형 교육혁신선도지역 추진"
+ ],
+ "status": "자동 생성 · 검토 전",
+ "generator": {
+  "kind": "ai",
+  "label": "AI 초안",
+  "model": "gemini-3.6-flash"
+ },
+ "builtAt": "2026-11-30T02:06:09.347Z",
+ "stats": {
+  "articles": 70,
+  "inScope": 68,
+  "gyeongbuk": 34,
+  "otherSido": 30,
+  "national": 1,
+  "prevArticles": 84,
+  "topics": [
+   {
+    "topic": "교육재정·교부금",
+    "n": 25,
+    "prev": 10
+   },
+   {
+    "topic": "폐교 활용",
+    "n": 21,
+    "prev": 25
+   },
+   {
+    "topic": "통폐합·적정규모",
+    "n": 9,
+    "prev": 17
+   },
+   {
+    "topic": "기타",
+    "n": 5,
+    "prev": 6
+   },
+   {
+    "topic": "작은학교 살리기",
+    "n": 3,
+    "prev": 7
+   },
+   {
+    "topic": "교육혁신선도지역",
+    "n": 3,
+    "prev": 2
+   },
+   {
+    "topic": "지역소멸·인구",
+    "n": 2,
+    "prev": 0
+   }
+  ],
+  "regions": [
+   {
+    "region": "경북",
+    "n": 34
+   },
+   {
+    "region": "경남",
+    "n": 5
+   },
+   {
+    "region": "기타",
+    "n": 5
+   },
+   {
+    "region": "전북",
+    "n": 4
+   },
+   {
+    "region": "경기",
+    "n": 3
+   },
+   {
+    "region": "충북",
+    "n": 3
+   },
+   {
+    "region": "충남",
+    "n": 3
+   },
+   {
+    "region": "대구",
+    "n": 3
+   },
+   {
+    "region": "강원",
+    "n": 3
+   },
+   {
+    "region": "전남",
+    "n": 2
+   },
+   {
+    "region": "서울",
+    "n": 1
+   },
+   {
+    "region": "인천",
+    "n": 1
+   },
+   {
+    "region": "전국",
+    "n": 1
+   },
+   {
+    "region": "광주",
+    "n": 1
+   },
+   {
+    "region": "부산",
+    "n": 1
+   }
+  ]
+ },
+ "numbers": [
+  {
+   "metric": "closed_by_use",
+   "topic": "경북 폐교 미활용 및 자체 활용 현황",
+   "headline": "미활용 폐교 70곳",
+   "sub": "누적 폐교 750곳 중 매각되지 않고 남아있는 폐교 관리 과제",
+   "body": "경북 내 누적 폐교 750곳 중 495곳이 매각되었으며 255곳은 보존·활용 중입니다. 이 가운데 미활용 폐교는 70곳에 달해 교육·연수 시설이나 지자체 연계 복합공간으로의 전환 검토가 필요한 것으로 보입니다.",
+   "articles": [
+    "a5pyyct",
+    "ahswsdn"
+   ],
+   "chart": {
+    "type": "bars",
+    "unit": "곳",
+    "caption": "경북 폐교 750곳은 지금",
+    "source": "지방교육재정알리미 폐교정보",
+    "rows": [
+     {
+      "label": "매각",
+      "value": 495,
+      "hl": false
+     },
+     {
+      "label": "대부",
+      "value": 108,
+      "hl": false
+     },
+     {
+      "label": "자체활용",
+      "value": 77,
+      "hl": true
+     },
+     {
+      "label": "미활용",
+      "value": 70,
+      "hl": true
+     }
+    ]
+   }
+  },
+  {
+   "metric": "sgg:청송",
+   "topic": "청송 지역 폐교 활용 및 소규모 학교 현황",
+   "headline": "청송 미활용 폐교 1곳",
+   "sub": "적정규모 미달 학교 비율 38.1%",
+   "body": "청송 지역은 초·중·고 21곳 중 적정규모 미달 학교가 8곳(38.1%)에 이르고 누적 폐교는 30곳입니다. 최근 지자체 차원에서 폐교를 활용한 청년 농업 교육기관 조성 등 구체적인 지역 재생 모델이 논의되는 것으로 보입니다.",
+   "articles": [
+    "a5pyyct",
+    "aftrs05"
+   ],
+   "chart": {
+    "type": "bars",
+    "unit": "명",
+    "caption": "청송 초·중·고 학생",
+    "source": "학교알리미 2026 공시 · EDSS 교육통계 2016~2025 실적 · 2027~ 코호트 진급법 전망(대시보드와 같은 셈)",
+    "rows": [
+     {
+      "label": "2016 실적",
+      "value": 1565
+     },
+     {
+      "label": "2026 공시",
+      "value": 992,
+      "hl": true
+     },
+     {
+      "label": "2036 전망",
+      "value": 476
+     }
+    ]
+   }
+  }
+ ],
+ "issues": [
+  {
+   "kicker": "교육재정",
+   "title": "지방교육재정교부금 개편안 반대 및 소규모 학교 재정 방어",
+   "what": "전국 시·도교육감들이 국회 앞 릴레이 시위와 기자회견을 통해 학령인구 감소만을 이유로 교부금을 축소하는 개편안을 재검토하고 학령인구 반영률을 낮출 것을 촉구했습니다.",
+   "why": "경북은 농산어촌과 소규모 학교 비중이 높아 교부금 산정 방식이 개편되면 재정 여건이 대폭 악화되고 지역 간 교육격차가 심화될 위험이 큽니다.",
+   "ask": [
+    "학령인구 감소 시 소규모 학교 교육여건 유지를 위한 최소 필수 경비 보정 방안이 개편안에 반영될 수 있는가?",
+    "재정 축소에 대비해 경북 내 소규모 학교 복지 및 필수 안전 사업 예산을 어떻게 사수할 것인가?"
+   ],
+   "facts": [
+    {
+     "key": "students_change_2016_2026",
+     "label": "경북 학생 변화율 2016→2026",
+     "value": -20.3,
+     "unit": "%",
+     "src": "학교알리미 2026 공시 · EDSS 교육통계 2016~2025 실적 · 2027~ 코호트 진급법 전망(대시보드와 같은 셈)"
+    },
+    {
+     "key": "schools_under_share",
+     "label": "적정규모 미달 비율",
+     "value": 25,
+     "unit": "%",
+     "src": "학교알리미 2026 공시"
+    }
+   ],
+   "articles": [
+    "a17x5ol0",
+    "a1v0z50g",
+    "a1gajozi"
+   ]
+  },
+  {
+   "kicker": "폐교 활용",
+   "title": "폐교 유휴 부지의 지역 맞춤형 복합문화·연수 공간 전환",
+   "what": "경북도의회 행정사무감사에서 폐교의 학생 수련·교육 연수 공간 활용 방안 마련 및 지자체 연계 농업·문화 인프라 전환 필요성이 제기되었습니다.",
+   "why": "방치된 미활용 폐교를 지역 청년 정주 지원이나 주민 복합시설, 교육 연수 공간으로 재건축함으로써 지역 소멸에 대응하고 자원 활용도를 높일 수 있습니다.",
+   "ask": [
+    "시·군 지자체 및 유관기관과 협업하여 미활용 폐교 70곳을 지역 특화 공공 인프라로 전환할 종합계획이 수립되어 있는가?",
+    "해양수련원 등 기존 직속기관의 학생 수련 기능 강화와 폐교 연계 연수 시설 확충 방안은 유효한가?"
+   ],
+   "facts": [
+    {
+     "key": "closed_use_미활용",
+     "label": "경북 폐교 중 미활용",
+     "value": 70,
+     "unit": "곳",
+     "src": "지방교육재정알리미 폐교정보"
+    },
+    {
+     "key": "closed_total",
+     "label": "경북 폐교 누적",
+     "value": 750,
+     "unit": "곳",
+     "src": "지방교육재정알리미 폐교정보"
+    }
+   ],
+   "articles": [
+    "a5pyyct",
+    "ahswsdn",
+    "aftrs05",
+    "aterm86"
+   ]
+  },
+  {
+   "kicker": "적정규모",
+   "title": "학령인구 급감에 따른 소규모 학교 통폐합 및 거점학교 논의",
+   "what": "경북도의회 등에서 학교 통폐합 위주 대응에서 벗어나 특성화 교육모델 및 기숙형 거점학교 도입 필요성이 논의되었습니다.",
+   "why": "면 지역 초등학교 학생 감소가 심화되는 상황에서 단순 통폐합보다는 교육 경쟁력을 유지할 수 있는 거점형 모형 정립이 시급합니다.",
+   "ask": [
+    "적정규모 미달 학교 229곳에 대해 단순 폐교가 아닌 거점학교 및 특성화 모형을 적용할 기준이 준비되어 있는가?",
+    "면 지역 초등학교의 소규모화에 대응해 통학 지원 및 권역별 공동교육과정을 어떻게 연계할 것인가?"
+   ],
+   "facts": [
+    {
+     "key": "schools_under",
+     "label": "적정규모 참고선 미달 학교(동 60명·읍면 30명)",
+     "value": 229,
+     "unit": "곳",
+     "src": "학교알리미 2026 공시"
+    },
+    {
+     "key": "schools_under_share",
+     "label": "적정규모 미달 비율",
+     "value": 25,
+     "unit": "%",
+     "src": "학교알리미 2026 공시"
+    }
+   ],
+   "articles": [
+    "av88di6"
+   ]
+  }
+ ],
+ "regions": [
+  {
+   "region": "충남",
+   "what": "폐교를 활용한 체험교육 예산 31억 원 신규 편성 및 공립 대안학교/박물관 부지 검토",
+   "detail": "폐교된 학교 부지를 활용해 학생 체험교육 사업을 지원하고, 강경여중 폐교 부지 등에 위기·비행 학생 전담 대안학교 및 국립박물관 유치를 검토해 예산 절감과 역사문화 공간 시너지를 꾀하고 있습니다.",
+   "compare": "경북 역시 255곳의 미매각 폐교를 보유하고 있으므로 체험교육 및 대안교육 시설로의 지자체 연계 전환 모델을 적극 검토할 필요가 있어 보입니다.",
+   "facts": [
+    {
+     "key": "closed_not_sold",
+     "label": "경북 폐교 중 매각하지 않은 곳",
+     "value": 255,
+     "unit": "곳",
+     "src": "지방교육재정알리미 폐교정보"
+    }
+   ],
+   "articles": [
+    "a1cauc8g",
+    "a1cgdh2h",
+    "a1p7g11y"
+   ]
+  },
+  {
+   "region": "경기",
+   "what": "폐교 활용 조례 개정을 통한 대부료 규제 완화 및 주민 복합공간 조성",
+   "detail": "폐교를 작은도서관, 평생학습, 환경교육 등 주민 복합공간으로 활용할 수 있도록 대부료 등 규제 문턱을 낮추는 조례 개정을 추진했습니다.",
+   "compare": "경북의 미활용 폐교 70곳 활성화를 위해 지자체 및 주민 복합 활용 시 대부료 감면 등 조례 및 제도적 지원 기준을 정비하는 대안이 검토될 수 있어 보입니다.",
+   "facts": [
+    {
+     "key": "closed_use_미활용",
+     "label": "경북 폐교 중 미활용",
+     "value": 70,
+     "unit": "곳",
+     "src": "지방교육재정알리미 폐교정보"
+    }
+   ],
+   "articles": [
+    "akk4gr6"
+   ]
+  },
+  {
+   "region": "경남",
+   "what": "면 지역 유일 초등학교 통폐합 추진 및 도시 과밀/소규모 학교 간 통폐합 논란 대응",
+   "detail": "창녕군 장마초와 영산초의 통합을 추진하는 한편, 김해 월산초·주석초 통폐합 추진 과정에서 학부모 찬반투표 대상 및 양 학교 균형 조정 방안을 다각도로 검토하고 있습니다.",
+   "compare": "경북은 면 지역 초등학교가 다수 위치한 만큼, 면 단위 학교 통폐합 추진 시 학부모 동의 절차와 정주 여건 영향을 면밀히 반영하는 가이드라인이 필요할 것으로 보입니다.",
+   "facts": [
+    {
+     "key": "schools_under",
+     "label": "적정규모 참고선 미달 학교(동 60명·읍면 30명)",
+     "value": 229,
+     "unit": "곳",
+     "src": "학교알리미 2026 공시"
+    }
+   ],
+   "articles": [
+    "a1u5nvjb",
+    "aa30i58"
+   ]
+  },
+  {
+   "region": "강원",
+   "what": "교육혁신선도지역 지정을 통한 소규모 학교 공동교육 및 100억 원 투입",
+   "detail": "태백시가 교육부 교육혁신선도지역으로 선정되어 소규모 학교 공동교육, AI 융합교육, 맞춤형 진로상담 등에 3년간 최대 100억 원 규모 예산을 투입합니다.",
+   "compare": "경북 내 적정규모 미달 비율이 높은 시·군 지역에서도 지자체와 협업하여 교육혁신선도지역 지정을 통한 소규모 학교 경쟁력 강화 추진이 필요해 보입니다.",
+   "facts": [
+    {
+     "key": "schools_under_share",
+     "label": "적정규모 미달 비율",
+     "value": 25,
+     "unit": "%",
+     "src": "학교알리미 2026 공시"
+    }
+   ],
+   "articles": [
+    "aamtzva",
+    "adb3fxq"
+   ]
+  }
+ ],
+ "factchecks": [],
+ "watch": [
+  {
+   "text": "국회 예산안 심의 과정에서 지방교육재정교부금 개편안의 최종 확정 여부 및 학령인구 반영 비율 산정 결과",
+   "articles": [
+    "a17x5ol0",
+    "acwypdc",
+    "a1gajozi"
+   ]
+  },
+  {
+   "text": "경북 시·군 지자체별 폐교 활용 공공 프로젝트 추진 동향 및 경북교육청-지자체 간 협력체계 구축 현황",
+   "articles": [
+    "a5pyyct",
+    "aftrs05",
+    "aterm86"
+   ]
+  },
+  {
+   "text": "타 시·도의 소규모 학교 적정규모 통폐합 추진 절차와 학부모·지역주민 갈등 중재 사례",
+   "articles": [
+    "a1u5nvjb",
+    "aa30i58"
+   ]
+  }
+ ],
+ "articles": [
+  {
+   "id": "a1c1iy9c",
+   "title": "윤충식 경기도의원, ‘경기북부 소규모학교 활성화 방안’ 정책토론회...",
+   "outlet": "seoul.co.kr",
+   "date": "2026-11-23",
+   "link": "https://www.seoul.co.kr/news/publicnews/local_govern/kyungki_do/2026/11/23/20261123500279?wlog_tag3=naver",
+   "region": "경기",
+   "topic": "통폐합·적정규모",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "avgvty2",
+   "title": "서울 초등학교 500m 사이 학생 수 11배 차이…학교 배치 불균형 심화",
+   "outlet": "viva100.com",
+   "date": "2026-11-23",
+   "link": "https://www.viva100.com/article/20261123501086",
+   "region": "서울",
+   "topic": "통폐합·적정규모",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "aoaa19g",
+   "title": "나주교육지원청, 교육부 정책보좌관에 한옥 유치원·혁신선도지구 등 현...",
+   "outlet": "polinews.co.kr",
+   "date": "2026-11-23",
+   "link": "https://www.polinews.co.kr/news/articleView.html?idxno=749011",
+   "region": "전남",
+   "topic": "폐교 활용",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a5pyyct",
+   "title": "[패트롤] 경북도의회-한국수목원정원관리원-민주당 대구·경북 시도당-...",
+   "outlet": "에너지경제",
+   "date": "2026-11-23",
+   "link": "https://www.ekn.kr/web/view.php?key=20261123022323363",
+   "region": "경북",
+   "topic": "폐교 활용",
+   "cited": true,
+   "inScope": true
+  },
+  {
+   "id": "ahswsdn",
+   "title": "학교 안전부터 교육조직까지…경북교육 현장 곳곳에 쌓인 개선 과제",
+   "outlet": "매일신문",
+   "date": "2026-11-23",
+   "link": "https://www.imaeil.com/page/view/2026112313023263255",
+   "region": "경북",
+   "topic": "폐교 활용",
+   "cited": true,
+   "inScope": true
+  },
+  {
+   "id": "a1unk7sb",
+   "title": "의성 펫월드도, 농촌효테마공원도…무장애관광지로 변신",
+   "outlet": "newsis.com",
+   "date": "2026-11-23",
+   "link": "https://www.newsis.com/view/NISX20261123_0003879141",
+   "region": "경북",
+   "topic": "폐교 활용",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "aftrs05",
+   "title": "청송 저연차 공무원 郡 발전 아이디어 수렴",
+   "outlet": "idaegu.co.kr",
+   "date": "2026-11-24",
+   "link": "https://www.idaegu.co.kr/news/articleView.html?idxno=566341",
+   "region": "경북",
+   "topic": "폐교 활용",
+   "cited": true,
+   "inScope": true
+  },
+  {
+   "id": "ahy4863",
+   "title": "인천교육박물관 건립 부지 선정 지지부진…연내 검토 마무리 목표",
+   "outlet": "joongboo.com",
+   "date": "2026-11-24",
+   "link": "https://www.joongboo.com/news/articleView.html?idxno=363743483",
+   "region": "인천",
+   "topic": "기타",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a92xgfz",
+   "title": "윤건영 충북도교육감 “지방교육재정 상생안 조속 입법 촉구”",
+   "outlet": "세계일보",
+   "date": "2026-11-24",
+   "link": "https://www.segye.com/newsView/20261124512696?OutUrl=naver",
+   "region": "충북",
+   "topic": "교육재정·교부금",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a1jwywif",
+   "title": "정규헌 \"경남교육청의 정책 변화가 보이지 않는다\"",
+   "outlet": "newsis.com",
+   "date": "2026-11-24",
+   "link": "https://www.newsis.com/view/NISX20261124_0003881165",
+   "region": "경남",
+   "topic": "통폐합·적정규모",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a1sn21wy",
+   "title": "부안군·전북교육청, 교육협력 강화…농촌유학·정주여건 개선 논의",
+   "outlet": "thepowernews.co.kr",
+   "date": "2026-11-24",
+   "link": "https://www.thepowernews.co.kr/view.php?ud=2026112414150670123dfcd109a8_7",
+   "region": "전북",
+   "topic": "작은학교 살리기",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "ax6mba",
+   "title": "윤건영 \"학생 줄어도 교육재정은 지켜야\"…국회에 '상생안' 압박",
+   "outlet": "bzeronews.com",
+   "date": "2026-11-24",
+   "link": "https://www.bzeronews.com/news/articleView.html?idxno=825771",
+   "region": "전국",
+   "topic": "교육재정·교부금",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "af9y57h",
+   "title": "부안군, 교육혁신으로 인구감소 돌파구 찾는다",
+   "outlet": "전라일보",
+   "date": "2026-11-24",
+   "link": "http://www.jeollailbo.com/news/articleView.html?idxno=817668",
+   "region": "전북",
+   "topic": "교육혁신선도지역",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a7wdy94",
+   "title": "[범어네거리에서] 다름을 품고, 함께 성장하는 경북교육",
+   "outlet": "대구신문",
+   "date": "2026-11-24",
+   "link": "https://www.idaegu.com/news/articleView.html?idxno=667227",
+   "region": "경북",
+   "topic": "지역소멸·인구",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "auy8rt7",
+   "title": "정세현 경북도의원, 교육지원청 기능 강화·유명무실 위원회 정비 촉구",
+   "outlet": "국제뉴스",
+   "date": "2026-11-24",
+   "link": "https://www.gukjenews.com/news/articleView.html?idxno=3760931",
+   "region": "경북",
+   "topic": "폐교 활용",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "av88di6",
+   "title": "노성환 경북도의원, 행정통합 남부권 소외 우려…균형발전 대책 촉구",
+   "outlet": "국제뉴스",
+   "date": "2026-11-24",
+   "link": "https://www.gukjenews.com/news/articleView.html?idxno=3760932",
+   "region": "경북",
+   "topic": "통폐합·적정규모",
+   "cited": true,
+   "inScope": true
+  },
+  {
+   "id": "aftwfyz",
+   "title": "정세현 도의원, 경북 교육행정감사서 혁신 대안 제시",
+   "outlet": "straightnews.co.kr",
+   "date": "2026-11-24",
+   "link": "https://www.straightnews.co.kr/news/articleView.html?idxno=316021",
+   "region": "경북",
+   "topic": "폐교 활용",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a17x5ol0",
+   "title": "\"지방교육재정 축소 재검토하라\" 국회 앞 피켓시위 나선 임종식",
+   "outlet": "idaegu.co.kr",
+   "date": "2026-11-25",
+   "link": "https://www.idaegu.co.kr/news/articleView.html?idxno=566531",
+   "region": "경북",
+   "topic": "교육재정·교부금",
+   "cited": true,
+   "inScope": true
+  },
+  {
+   "id": "a135obpd",
+   "title": "[기고] 피할 수 없는 대입경쟁, 공교육에서 이뤄져야",
+   "outlet": "kyeongin.com",
+   "date": "2026-11-25",
+   "link": "https://www.kyeongin.com/article/1775421",
+   "region": "기타",
+   "topic": "통폐합·적정규모",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a1cauc8g",
+   "title": "충남교육청, 폐교 활용 30억 편성…위축된 수학여행 돌파구 될까",
+   "outlet": "충청투데이",
+   "date": "2026-11-25",
+   "link": "https://www.cctoday.co.kr/news/articleView.html?idxno=2240949",
+   "region": "충남",
+   "topic": "폐교 활용",
+   "cited": true,
+   "inScope": true
+  },
+  {
+   "id": "aj00y6f",
+   "title": "'경남 귀어학교' 19기 21명 전원 수료",
+   "outlet": "newsgn.com",
+   "date": "2026-11-25",
+   "link": "https://www.newsgn.com/news/articleView.html?idxno=588108",
+   "region": "경남",
+   "topic": "기타",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a14d9ijr",
+   "title": "\"학생 수 감소가 교육재정 축소 근거 돼선 안 돼\"",
+   "outlet": "경북도민일보",
+   "date": "2026-11-25",
+   "link": "https://www.hidomin.com/news/articleView.html?idxno=731049",
+   "region": "경북",
+   "topic": "교육재정·교부금",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a1cgdh2h",
+   "title": "기호엽 충남도의원, 위기·비행 학생 전담 공립 대안학교 설립 및 '국립...",
+   "outlet": "newstnt.com",
+   "date": "2026-11-25",
+   "link": "https://www.newstnt.com/news/articleView.html?idxno=730535",
+   "region": "충남",
+   "topic": "폐교 활용",
+   "cited": true,
+   "inScope": true
+  },
+  {
+   "id": "a1v0z50g",
+   "title": "지방교육재정 개편 반대 경북교육감…\"농산어촌 교육 위축\"",
+   "outlet": "newsis.com",
+   "date": "2026-11-25",
+   "link": "https://www.newsis.com/view/NISX20261125_0003883222",
+   "region": "경북",
+   "topic": "교육재정·교부금",
+   "cited": true,
+   "inScope": true
+  },
+  {
+   "id": "a1i4cl8d",
+   "title": "대구 혁신도시 교육 협력 확대에도…학교 인프라 확충은 '답보'",
+   "outlet": "매일신문",
+   "date": "2026-11-25",
+   "link": "https://www.imaeil.com/page/view/2026112408414796716",
+   "region": "대구",
+   "topic": "기타",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "aavcu0y",
+   "title": "청주 서현중학교, 충북 청소년 토론회 대상·최우수상 동시 수상",
+   "outlet": "국제뉴스",
+   "date": "2026-11-25",
+   "link": "https://www.gukjenews.com/news/articleView.html?idxno=3762901",
+   "region": "충북",
+   "topic": "폐교 활용",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a1w0w4mk",
+   "title": "괴산증평교육청, 행정실장 협의회…학교 현안·교육행정 발전 공유",
+   "outlet": "국제뉴스",
+   "date": "2026-11-25",
+   "link": "https://www.gukjenews.com/news/articleView.html?idxno=3761546",
+   "region": "충북",
+   "topic": "폐교 활용",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a495ix0",
+   "title": "학생 50만 감소…벼랑끝 몰린 가주 공교육",
+   "outlet": "미주중앙일보",
+   "date": "2026-11-25",
+   "link": "https://www.koreadaily.com/article/20261124222107069",
+   "region": "기타",
+   "topic": "기타",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "anguazu",
+   "title": "박승진 의원 \"중화2동 개발에 따른 학교 정책 전환 필요\"",
+   "outlet": "arunews.com",
+   "date": "2026-11-25",
+   "link": "https://www.arunews.com/news/articleView.html?idxno=69805",
+   "region": "기타",
+   "topic": "통폐합·적정규모",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a1p7g11y",
+   "title": "\"위기학생 끝까지 품는다\"…충남교육청, 대안학교 검토",
+   "outlet": "굿모닝충청",
+   "date": "2026-11-25",
+   "link": "https://www.goodmorningcc.com/news/articleView.html?idxno=456519",
+   "region": "충남",
+   "topic": "폐교 활용",
+   "cited": true,
+   "inScope": true
+  },
+  {
+   "id": "aeamykk",
+   "title": "[특집] 작은학교의 한계를 넘어 미래교육의 중심지로… ‘머물고 싶은 ...",
+   "outlet": "경기신문",
+   "date": "2026-11-25",
+   "link": "http://www.kgnews.co.kr/news/article.html?no=920288",
+   "region": "경기",
+   "topic": "작은학교 살리기",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a132ru1o",
+   "title": "평생교육시대, 전문대학의 새로운 사명[특별기고]",
+   "outlet": "한국대학신문",
+   "date": "2026-11-25",
+   "link": "https://news.unn.net/news/articleView.html?idxno=601252",
+   "region": "경북",
+   "topic": "대학 구조조정",
+   "cited": false,
+   "inScope": false
+  },
+  {
+   "id": "assnuph",
+   "title": "권순기 경남교육감 \"학생 수 줄어도 미래세대 위해 교육예산 늘어야\"",
+   "outlet": "아시아경제",
+   "date": "2026-11-26",
+   "link": "https://view.asiae.co.kr/article/2026112622055856423",
+   "region": "경남",
+   "topic": "교육재정·교부금",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a107rycf",
+   "title": "지방교육교부금 개정 시한 앞두고 전국 교육감 총력 대응",
+   "outlet": "안동MBC",
+   "date": "2026-11-26",
+   "link": "http://andongmbc.co.kr/adboard/NewsView85958",
+   "region": "경북",
+   "topic": "교육재정·교부금",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "acwypdc",
+   "title": "교육감협 \"교부금 개편시 내년 9.5조 부족…4대 요구사항 반영을\"",
+   "outlet": "CNB뉴스",
+   "date": "2026-11-26",
+   "link": "https://www.cnbnews.com/news/articleView.html?idxno=1025573",
+   "region": "경북",
+   "topic": "교육재정·교부금",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "abj3iiq",
+   "title": "전국 시·도교육감, 지방교육재정교부금 개편에 4대 요구",
+   "outlet": "경북일보",
+   "date": "2026-11-26",
+   "link": "https://www.kyongbuk.co.kr/news/articleView.html?idxno=4092222",
+   "region": "경북",
+   "topic": "교육재정·교부금",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "alch9i3",
+   "title": "2027년 교육재정 9조5000억원 펑크 우려…전국 교육감, 국회에 '4대 보완...",
+   "outlet": "프라임경제",
+   "date": "2026-11-26",
+   "link": "http://www.newsprime.co.kr/news/article.html?no=756737",
+   "region": "경북",
+   "topic": "교육재정·교부금",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a1dzwoah",
+   "title": "상주 성신여중, 소프트테니스 명문학교 재도약…기업 후원·한일 교류 ...",
+   "outlet": "shinailbo.co.kr",
+   "date": "2026-11-26",
+   "link": "https://www.shinailbo.co.kr/news/articleView.html?idxno=5088431",
+   "region": "경북",
+   "topic": "기타",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a15byisz",
+   "title": "대한민국교육감협의회, 교부금 개편안에 대한 4대 요구사항 발표",
+   "outlet": "브레이크뉴스",
+   "date": "2026-11-26",
+   "link": "http://www.breaknews.com/1254234",
+   "region": "경북",
+   "topic": "교육재정·교부금",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a1se31t4",
+   "title": "강원 고성교육지원청·고성군청 상생발전 모색",
+   "outlet": "강원도민일보",
+   "date": "2026-11-26",
+   "link": "https://www.kado.net/news/articleView.html?idxno=2087504",
+   "region": "강원",
+   "topic": "폐교 활용",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a1wo80he",
+   "title": "경북 AI교육관 외곽 학생들엔 '그림의 떡'",
+   "outlet": "sidae.com",
+   "date": "2026-11-26",
+   "link": "https://www.sidae.com/article/2026112613330229595",
+   "region": "경북",
+   "topic": "폐교 활용",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "acomt55",
+   "title": "교육감협의회 \"국회에 남은 나흘, 교육재정 지켜달라\"…연동제 대신 '최...",
+   "outlet": "ajunews.com",
+   "date": "2026-11-26",
+   "link": "https://www.ajunews.com/view/20261126134539277",
+   "region": "경북",
+   "topic": "교육재정·교부금",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a1ujj2lc",
+   "title": "경북 교육재정 2조 원 감소 우려…임종식 교육감, 국회 앞 절박한 호소",
+   "outlet": "news2day.co.kr",
+   "date": "2026-11-26",
+   "link": "https://www.news2day.co.kr/article/20261126500215",
+   "region": "경북",
+   "topic": "교육재정·교부금",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a1vbf9mb",
+   "title": "강은희·임종식 교육감 국회 앞 시위…\"지방교육재정 사수\"",
+   "outlet": "대경일보",
+   "date": "2026-11-26",
+   "link": "https://www.dkilbo.com/news/articleView.html?idxno=562233",
+   "region": "경북",
+   "topic": "교육재정·교부금",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a32ef8u",
+   "title": "[현장] 전국 교육감들 국회 앞 기자회견… \"교부금 산정 기준액 조정해...",
+   "outlet": "천지일보",
+   "date": "2026-11-26",
+   "link": "https://www.newscj.com/news/articleView.html?idxno=3452245",
+   "region": "경북",
+   "topic": "교육재정·교부금",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a1gajozi",
+   "title": "교육감들 교부금 절박한 호소 …\"정산분 11조7000억 돌려달라\"",
+   "outlet": "edupress.kr",
+   "date": "2026-11-26",
+   "link": "https://www.edupress.kr/news/articleView.html?idxno=30681",
+   "region": "경북",
+   "topic": "교육재정·교부금",
+   "cited": true,
+   "inScope": true
+  },
+  {
+   "id": "a9un9wk",
+   "title": "임종식 경북교육감, 국회 앞서 “지방교육재정교부금 개편 재검토해야...",
+   "outlet": "sports.donga.com",
+   "date": "2026-11-26",
+   "link": "https://sports.donga.com/region/article/all/20261126/135092977/1",
+   "region": "경북",
+   "topic": "교육재정·교부금",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "ay55jen",
+   "title": "폐교의 변신..그러나 고민은 계속된다",
+   "outlet": "mpmbc.co.kr",
+   "date": "2026-11-27",
+   "link": "https://mpmbc.co.kr/NewsArticle/1547733",
+   "region": "전남",
+   "topic": "폐교 활용",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a3an82m",
+   "title": "전남광주 폐교 870여 곳…지속 가능한 활용법은?",
+   "outlet": "ysmbc.co.kr",
+   "date": "2026-11-27",
+   "link": "https://ysmbc.co.kr/NewsArticle/1547779",
+   "region": "광주",
+   "topic": "폐교 활용",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a1mkau4c",
+   "title": "지방교부세·교육교부금 개편안, 예산 부수법안 지정",
+   "outlet": "경북매일",
+   "date": "2026-11-27",
+   "link": "https://www.kbmaeil.com/article/20261127500326",
+   "region": "경북",
+   "topic": "교육재정·교부금",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "aqmu7wv",
+   "title": "\"경력 가치가 500원인가\" 여의도 메운 분노…교육재정 갈등까지 겹쳐 교...",
+   "outlet": "ajunews.com",
+   "date": "2026-11-27",
+   "link": "https://www.ajunews.com/view/20261127160849925",
+   "region": "경북",
+   "topic": "교육재정·교부금",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a1vbwokh",
+   "title": "[현장] 여의대로 메운 학교비정규직 2만명의 ‘분홍 물결’ “교육재정...",
+   "outlet": "vop.co.kr",
+   "date": "2026-11-27",
+   "link": "https://vop.co.kr/A00001697801.html",
+   "region": "경북",
+   "topic": "교육재정·교부금",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "akk4gr6",
+   "title": "한운옥 경기도의원, 교육정책 지속성 강조… 장애학생 졸업 후 자립 지...",
+   "outlet": "kmaeil.com",
+   "date": "2026-11-27",
+   "link": "https://www.kmaeil.com/news/articleView.html?idxno=660170",
+   "region": "경기",
+   "topic": "폐교 활용",
+   "cited": true,
+   "inScope": true
+  },
+  {
+   "id": "a1uo7wlr",
+   "title": "[똑똑한교육] 교원 빨간펜, EBS, 웅진씽크빅, 대교, 윤선생, YBM넷, 아이...",
+   "outlet": "에너지경제",
+   "date": "2026-11-27",
+   "link": "https://www.ekn.kr/web/view.php?key=20261127027155767",
+   "region": "기타",
+   "topic": "폐교 활용",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a101shoo",
+   "title": "[패트롤]안동시-영주시-의성군-봉화군-영덕군-안동교육지원청-농어촌공...",
+   "outlet": "에너지경제",
+   "date": "2026-11-27",
+   "link": "https://www.ekn.kr/web/view.php?key=20261127025085726",
+   "region": "경북",
+   "topic": "지역소멸·인구",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a1bhq813",
+   "title": "대한민국교육감협의회 \"정부안 대로면 내년 교부금 9조5천억 부족\"…국...",
+   "outlet": "매일신문",
+   "date": "2026-11-27",
+   "link": "https://www.imaeil.com/page/view/2026112711351061091",
+   "region": "전북",
+   "topic": "교육재정·교부금",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "aqwhpnr",
+   "title": "부산교육청 \"정부 교부금 개편 시 교육재정 1조7천억 감소\"···학부모에...",
+   "outlet": "smartbizn.com",
+   "date": "2026-11-27",
+   "link": "https://www.smartbizn.com/news/articleView.html?idxno=160847",
+   "region": "부산",
+   "topic": "교육재정·교부금",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a1cnnczq",
+   "title": "[정치家] 강신철 국방부장관 ③ㅣ 미래전 대비 국방개혁 시동…사관학교...",
+   "outlet": "cbci.co.kr",
+   "date": "2026-11-27",
+   "link": "https://www.cbci.co.kr/news/articleView.html?idxno=631307",
+   "region": "기타",
+   "topic": "대학 구조조정",
+   "cited": false,
+   "inScope": false
+  },
+  {
+   "id": "awgn8uv",
+   "title": "[기획특집] 행복한 작은학교 (111) 포항시 송라초등학교",
+   "outlet": "경북신문",
+   "date": "2026-11-27",
+   "link": "https://www.kbsm.net/news/view.php?idx=543568",
+   "region": "경북",
+   "topic": "통폐합·적정규모",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "aterm86",
+   "title": "[기획특집] 살기좋은 경북 (114) 포항시 송라면",
+   "outlet": "경북신문",
+   "date": "2026-11-27",
+   "link": "https://www.kbsm.net/news/view.php?idx=543567",
+   "region": "경북",
+   "topic": "폐교 활용",
+   "cited": true,
+   "inScope": true
+  },
+  {
+   "id": "aid7m1n",
+   "title": "[N2 기획ㅣ전북교육과 사법적 검증] 천호성 전북교육감 잇따른 불송치....",
+   "outlet": "news2day.co.kr",
+   "date": "2026-11-27",
+   "link": "https://www.news2day.co.kr/article/20261127500040",
+   "region": "전북",
+   "topic": "교육재정·교부금",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "azpket8",
+   "title": "정근식 교육감협의회장 “아이들 교육재정 지켜달라”…국회에 4대 요구",
+   "outlet": "아시아투데이",
+   "date": "2026-11-27",
+   "link": "https://www.asiatoday.co.kr/kn/view.php?key=20261127000853159",
+   "region": "경북",
+   "topic": "교육재정·교부금",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "aamtzva",
+   "title": "태백시, 교육혁신에 100억원 투입…소규모 학교 한계 넘는다",
+   "outlet": "세계일보",
+   "date": "2026-11-28",
+   "link": "https://www.segye.com/newsView/20261128505925?OutUrl=naver",
+   "region": "강원",
+   "topic": "교육혁신선도지역",
+   "cited": true,
+   "inScope": true
+  },
+  {
+   "id": "a1wh0ra1",
+   "title": "학교비정규직 총파업에 경북 195개교 급식 차질…임금·처우 개선 요구",
+   "outlet": "브레이크뉴스",
+   "date": "2026-11-28",
+   "link": "http://www.breaknews.com/1254975",
+   "region": "경북",
+   "topic": "교육재정·교부금",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a10k59o2",
+   "title": "김해철 대구시의원, 월곡초 폐교 활용에 주민 참여 요구",
+   "outlet": "경북일보",
+   "date": "2026-11-29",
+   "link": "https://www.kyongbuk.co.kr/news/articleView.html?idxno=4092482",
+   "region": "대구",
+   "topic": "폐교 활용",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a1u5nvjb",
+   "title": "김해 월산초·주석초 통폐합....타당성·추진 절차 논란",
+   "outlet": "gimhaenews.co.kr",
+   "date": "2026-11-29",
+   "link": "http://www.gimhaenews.co.kr/news/articleView.html?idxno=54530",
+   "region": "경남",
+   "topic": "통폐합·적정규모",
+   "cited": true,
+   "inScope": true
+  },
+  {
+   "id": "adb3fxq",
+   "title": "태백시, 교육혁신선도지역 선정…2027년부터 3년간 60억원 지원",
+   "outlet": "ajunews.com",
+   "date": "2026-11-29",
+   "link": "https://www.ajunews.com/view/20261129164319999",
+   "region": "강원",
+   "topic": "교육혁신선도지역",
+   "cited": true,
+   "inScope": true
+  },
+  {
+   "id": "abj4w6z",
+   "title": "경북도의회 교육위, 내년 교육예산 34억 감액…‘AI 중복사업·행사성 예...",
+   "outlet": "아이뉴스24",
+   "date": "2026-11-29",
+   "link": "http://www.inews24.com/view/2031559",
+   "region": "경북",
+   "topic": "작은학교 살리기",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "a1b7yy6l",
+   "title": "월곡초등학교 폐교부지 활용 두고 대구시교육청 불통행정 대구시의회 도...",
+   "outlet": "pressian.com",
+   "date": "2026-11-29",
+   "link": "https://www.pressian.com/pages/articles/2026112912155266549?utm_source=naver&utm_medium=search",
+   "region": "대구",
+   "topic": "폐교 활용",
+   "cited": false,
+   "inScope": true
+  },
+  {
+   "id": "aa30i58",
+   "title": "경남교육청, 창녕 장마초·영산초 2028년 3월 통합 추진",
+   "outlet": "mhns.co.kr",
+   "date": "2026-11-29",
+   "link": "https://www.mhns.co.kr/news/articleView.html?idxno=771011",
+   "region": "경남",
+   "topic": "통폐합·적정규모",
+   "cited": true,
+   "inScope": true
+  }
+ ],
+ "checks": {
+  "dropped": [
+   "numbers[1] — 숫자 1: 근거를 찾지 못한 숫자 433, 484"
+  ],
+  "citedArticles": 16
+ }
+}
