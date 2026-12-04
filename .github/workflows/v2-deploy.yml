@@ -22,8 +22,6 @@ name: 새 판(v2) — 검사·굽기·배포 (team-leap-v2)
 # ★ 필요한 시크릿
 #   CLOUDFLARE_API_TOKEN  Cloudflare 「Pages 편집」 권한 토큰  — 없으면 배포만 건너뜁니다(경고)
 #   CLOUDFLARE_ACCOUNT_ID Cloudflare 계정 ID
-#   NAVER_CLIENT_ID · NAVER_CLIENT_SECRET  뉴스(이미 있음)
-#   GEMINI_API_KEY        주간 브리프 AI 초안 — 없으면 규칙 초안
 #
 # ★ 기존 사이트는 건드리지 않습니다 — deploy.sh 를 부르지 않고, 불려도 main 이 아니면 멈춥니다.
 
@@ -89,9 +87,6 @@ jobs:
 
       - name: 뉴스 받아오기 (daily · weekly)
         if: env.JOB == 'daily' || env.JOB == 'weekly'
-        env:
-          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
-          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
         run: node fetch-news.js
 
       - name: 3일 이슈 분석 (daily)
@@ -101,7 +96,6 @@ jobs:
       - name: 주간 브리프 한 호 (weekly)
         if: env.JOB == 'weekly'
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           WEEK: ${{ github.event.inputs.week }}
         run: |
           if [ -n "$WEEK" ]; then node news-pipeline/build-weekly-brief.mjs --week "$WEEK"
@@ -112,7 +106,7 @@ jobs:
         run: |
           git config --global user.name  "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add news-history.json news-archive "06. 실행계획(1)/prototype/assets/news" "06. 실행계획(1)/prototype/assets/brief"
+          git add news-history.json "06. 실행계획(1)/prototype/assets/news" "06. 실행계획(1)/prototype/assets/brief"
           if git diff --cached --quiet; then
             echo "바뀐 자료가 없습니다."
           else
