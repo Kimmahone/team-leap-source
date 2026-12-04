@@ -1,0 +1,62 @@
+{
+ "id": "2026-11-30",
+ "no": 1,
+ "from": "2026-11-30",
+ "to": "2026-12-06",
+ "period": "11. 30.(월) ~ 12. 6.(일)",
+ "title": "이번 주 학령인구 기사",
+ "lead": "11. 30.(월) ~ 12. 6.(일) 학령인구 관련 기사는 1건입니다(지난주 0건). 가장 많이 다룬 주제는 「–」이고, 경북 기사 0건·다른 시·도 기사 0건입니다.",
+ "leadArticles": [
+  "a1l2lix8"
+ ],
+ "takeaways": [],
+ "status": "자동 생성 · 검토 전",
+ "generator": {
+  "kind": "rule",
+  "label": "규칙 초안(AI 열쇠 없음)"
+ },
+ "builtAt": "2026-12-04T04:47:44.595Z",
+ "stats": {
+  "articles": 1,
+  "inScope": 1,
+  "gyeongbuk": 0,
+  "otherSido": 0,
+  "national": 1,
+  "prevArticles": 0,
+  "topics": [
+   {
+    "topic": "기타",
+    "n": 1,
+    "prev": 0
+   }
+  ],
+  "regions": [
+   {
+    "region": "전국",
+    "n": 1
+   }
+  ]
+ },
+ "numbers": [],
+ "issues": [],
+ "regions": [],
+ "factchecks": [],
+ "watch": [],
+ "articles": [
+  {
+   "id": "a1l2lix8",
+   "title": "농어촌유학 활성화 토론회 공동 개최",
+   "outlet": "mafra.go.kr",
+   "date": "2026-12-02",
+   "link": "https://www.mafra.go.kr/home/5109/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGaG9tZSUyRjc5MiUyRjU4MjQ3NCUyRmFydGNsVmlldy5kbyUzRg%3D%3D",
+   "region": "전국",
+   "topic": "기타",
+   "cited": true,
+   "inScope": true
+  }
+ ],
+ "checks": {
+  "dropped": [],
+  "citedArticles": 1
+ }
+}
