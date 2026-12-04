@@ -185,10 +185,13 @@ const items = raw.map(n => ({
   title: String(n.title || ''),
   link: String(n.originallink || n.link || ''),
   description: String(n.description || ''),
-  pubDate: String(n.pubDate || '')
+  pubDate: String(n.pubDate || ''),
+  source: String(n.source || ''),
+  originalTitle: String(n.originalTitle || ''),
+  license: String(n.license || '')
 })).sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
 
-let html = fs.readFileSync(target, 'utf8');
+let html = require('./news-pipeline/apply-policy-labels.cjs')(fs.readFileSync(target, 'utf8'));
 const tag = /(<script id="news-data" type="application\/json">)([\s\S]*?)(<\/script>)/;
 if (!tag.test(html)) { console.log('  ⚠ 대시보드에서 news-data 자리를 찾지 못했습니다.'); process.exit(1); }
 

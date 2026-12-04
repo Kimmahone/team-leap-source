@@ -53,7 +53,7 @@ export const DATASETS = [
     script: null, artifact: null
   },
   {
-    id: 'D9', name: '학령인구 감소 관련 뉴스', provider: '네이버 뉴스 검색 API',
+    id: 'D9', name: '학령인구 감소 관련 뉴스', provider: '공공누리 제1유형을 확인한 공식 자료',
     referenceDate: '매주 자동 갱신', refresh: '매주 월요일', status: 'active',
     script: 'fetch-news.js', artifact: 'news-history.json'
   },

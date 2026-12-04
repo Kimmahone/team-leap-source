@@ -14,7 +14,7 @@ name: 새 판(v2) — 검사·굽기·배포 (team-leap-v2)
 #       deploy  그대로 다시 배포
 #       daily   뉴스를 새로 받고 3일 이슈 분석 → 배포
 #       weekly  뉴스를 새로 받고 주간 브리프 한 호 → 배포
-#       brief-test  주간 브리프 AI 초안을 «시험으로만» — 커밋·배포 없이 결과를 실행 기록과 첨부 파일로
+#       brief-test  주간 브리프 규칙 초안을 «시험으로만» — 커밋·배포 없이 결과를 실행 기록과 첨부 파일로
 #   · 예약 — 매일 07:47(뉴스) · 월요일 05:17(주간 브리프, 한국시간)
 #     GitHub 은 예약(cron)과 「Run workflow」 단추를 «기본 가지(main)에 있는 파일»로만 돌립니다.
 #     그래서 «똑같은 이 파일»을 main 에도 둡니다. main 에서 예약이 돌면 아래 kick 이
@@ -23,8 +23,6 @@ name: 새 판(v2) — 검사·굽기·배포 (team-leap-v2)
 # ★ 필요한 시크릿
 #   CLOUDFLARE_API_TOKEN  Cloudflare 「Pages 편집」 권한 토큰  — 없으면 배포만 건너뜁니다(경고)
 #   CLOUDFLARE_ACCOUNT_ID Cloudflare 계정 ID
-#   NAVER_CLIENT_ID · NAVER_CLIENT_SECRET  뉴스(이미 있음)
-#   GEMINI_API_KEY        주간 브리프 AI 초안 — 없으면 규칙 초안
 #
 # ★ 기존 사이트는 건드리지 않습니다 — deploy.sh 를 부르지 않고, 불려도 main 이 아니면 멈춥니다.
 
@@ -90,9 +88,6 @@ jobs:
 
       - name: 뉴스 받아오기 (daily · weekly · brief-test)
         if: env.JOB == 'daily' || env.JOB == 'weekly' || env.JOB == 'brief-test'
-        env:
-          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
-          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
         run: node fetch-news.js
 
       - name: 3일 이슈 분석 (daily)
@@ -102,7 +97,6 @@ jobs:
       - name: 주간 브리프 한 호 (weekly)
         if: env.JOB == 'weekly'
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           WEEK: ${{ github.event.inputs.week }}
         run: |
           if [ -n "$WEEK" ]; then node news-pipeline/build-weekly-brief.mjs --week "$WEEK"
@@ -112,10 +106,8 @@ jobs:
       - name: 주간 브리프 시험 (brief-test — 커밋·배포 없음)
         if: env.JOB == 'brief-test'
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           WEEK: ${{ github.event.inputs.week }}
         run: |
-          node news-pipeline/gemini-check.mjs
           node news-pipeline/build-weekly-brief.mjs --dry --force --out brief-test.json ${WEEK:+--week "$WEEK"}
 
       - name: 시험 결과 첨부 (brief-test)
@@ -131,7 +123,7 @@ jobs:
         run: |
           git config --global user.name  "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add news-history.json news-archive "06. 실행계획(1)/prototype/assets/news" "06. 실행계획(1)/prototype/assets/brief"
+          git add news-history.json "06. 실행계획(1)/prototype/assets/news" "06. 실행계획(1)/prototype/assets/brief"
           if git diff --cached --quiet; then
             echo "바뀐 자료가 없습니다."
           else

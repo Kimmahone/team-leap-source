@@ -146,6 +146,7 @@ function readIssue(id) {
 async function buildWeek(from, { history, F, digest, key, draftFile }) {
   const to = addDays(from, 6);
   const arts = weekArticles(history, from, to);
+  if (!arts.length) return null;
   const prevArts = weekArticles(history, addDays(from, -7), addDays(from, -1));
   const stats = weekStats(arts, prevArts);
   const ctx = { arts, digest, F, from, to, stats };
@@ -243,7 +244,10 @@ async function main() {
   } else weeks = [lastCompleteWeek().from];
 
   const out = [];
-  for (const w of weeks) out.push(await buildWeek(w, { history, F, digest, key, draftFile: opt('--draft') && weeks.length === 1 ? String(opt('--draft')) : null }));
+  for (const w of weeks) {
+    const next=await buildWeek(w, { history, F, digest, key, draftFile: opt('--draft') && weeks.length === 1 ? String(opt('--draft')) : null });
+    if(next) out.push(next);
+  }
   if (DRY) {
     const iss = out.filter(Boolean)[0] || null;
     if (iss) {
