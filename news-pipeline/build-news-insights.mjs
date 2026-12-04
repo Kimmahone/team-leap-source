@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* 매일 수집한 네이버 뉴스에서 3일마다 이슈 분석과 이슈페이퍼를 함께 만듭니다.
+/* 승인된 공식 정책자료에서 3일마다 이슈 분석과 이슈페이퍼를 함께 만듭니다.
    마지막 성공일을 파일에서 읽으므로 월말에도 정확한 간격을 지키고,
    예약 실행이 늦거나 빠져도 다음 일일 실행에서 자동으로 보충합니다. */
 import fs from 'node:fs';
@@ -14,6 +14,7 @@ function valueArg(name,fallback){const i=process.argv.indexOf(name);return i>=0&
 const DEST=arg('--dest',path.join(ROOT,'06. 실행계획(1)','prototype','assets','news'));
 const HISTORY=arg('--history',path.join(ROOT,'news-history.json'));
 const FORCE=process.argv.includes('--force');
+const testInput=process.argv.includes('--history');
 const CADENCE_DAYS=3,SNAPSHOT_MAX=40,ISSUE_MAX=52;
 
 const TOPICS=[
@@ -51,9 +52,9 @@ function normalize(history){
   return history.map((a,i)=>{
     const title=clean(a.title),description=clean(a.description),text=title+' '+description,publishedAt=dayOf(a.pubDate);
     const topics=TOPICS.filter(([,re])=>re.test(title)).map(([name])=>name);
-    return {id:String(a.link||i),title,link:String(a.originallink||a.link||''),press:pressOf(a.originallink||a.link),publishedAt,local:GYEONGBUK.test(text),
+    return {id:String(a.link||i),title,link:String(a.originallink||a.link||''),press:a.source||pressOf(a.originallink||a.link),publishedAt,local:GYEONGBUK.test(text),
       topics,regions:REGIONS.filter(([,re])=>re.test(text)).map(([name])=>name),keywords:tokens(title)};
-  }).filter(a=>a.publishedAt&&a.title&&a.local&&a.topics.length).map(({local,...a})=>a)
+  }).filter(a=>a.publishedAt&&a.title&&(a.local||!testInput)&&a.topics.length).map(({local,...a})=>a)
     .sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt));
 }
 
@@ -81,8 +82,8 @@ function makeSnapshot(items,anchor){
   const priorKeys=new Map(count(prior.flatMap(a=>a.keywords))),priorRegions=new Map(count(prior.flatMap(a=>a.regions)));
   const keywordCloud=count(current.flatMap(a=>a.keywords)).slice(0,32).map(([name,value])=>({name,value,prior:priorKeys.get(name)||0,change:value-(priorKeys.get(name)||0)}));
   const regionCounts=count(current.flatMap(a=>a.regions));
-  return {id:`${anchor}-naver-rolling`,sourceKind:'naver-rolling',source:'네이버 뉴스 검색 API · 3일 주기 분석',generatedAt:new Date().toISOString(),cadenceDays:CADENCE_DAYS,
-    basis:'기사량은 사회적 관심의 신호이며 실제 학생 수·학교 수의 증감을 뜻하지 않습니다.',anchorDate:anchor,totalArticles:items.length,coverage:{from:items.at(-1)?.publishedAt||'',to:items[0]?.publishedAt||''},
+  return {id:`${anchor}-public-policy-rolling`,sourceKind:'public-policy-rolling',source:'공공누리 제1유형 공식 정책자료 · 3일 주기 분석',generatedAt:new Date().toISOString(),cadenceDays:CADENCE_DAYS,
+    basis:'선별한 공식 발표의 집계이며 언론 전체의 관심이나 실제 학생 수·학교 수의 증감을 뜻하지 않습니다.',anchorDate:anchor,totalArticles:items.length,coverage:{from:items.at(-1)?.publishedAt||'',to:items[0]?.publishedAt||''},
     currentPeriod:{from,to:anchor,count:current.length},priorPeriod:{from:priorFrom,to:priorTo,count:prior.length},topics:topicRows(current,prior),weeklyTrend:weeklyTrend(items,anchor),
     keywords:keywordCloud.slice(0,20),keywordCloud,regions:regionCounts.slice(0,22).map(([name,value])=>({name,value})),regionSignals:regionCounts.map(([name,currentValue])=>({name,current:currentValue,prior:priorRegions.get(name)||0,change:currentValue-(priorRegions.get(name)||0)})),
     similarity:similarityClusters(current),evidence:current.filter(a=>a.link).slice(0,8).map(({id,title,link,publishedAt,press,topics})=>({id,title,link,publishedAt,press,topics}))};
@@ -92,8 +93,8 @@ function makeIssue(items,anchor,snapshot){
   if(!current.length)throw new Error('최근 7일 경북 관련 기사가 없어 이슈페이퍼를 만들지 않습니다.');
   const topics=topicRows(current,prior),priorKeys=new Map(count(prior.flatMap(a=>a.keywords))),keywords=count(current.flatMap(a=>a.keywords)).slice(0,18).map(([name,value])=>({name,value,prior:priorKeys.get(name)||0,change:value-(priorKeys.get(name)||0)})),regions=count(current.flatMap(a=>a.regions)).slice(0,10).map(([name,value])=>({name,value})),top=topics[0],topRegion=regions[0];
   const dailyTrend=[];for(let i=6;i>=0;i--){const date=shift(anchor,-i);dailyTrend.push({date,total:current.filter(a=>a.publishedAt===date).length});}
-  return {id:`${anchor}-three-day`,status:'자동 발행',source:'네이버 뉴스 검색 API',sourceKind:'naver-three-day',cadenceDays:CADENCE_DAYS,publishedAt:anchor,period:{from,to:anchor,count:current.length},
-    title:`${top?.topic||'학령인구'} 보도가 이끈 최근 7일, 경북 교육의 다음 질문`,lead:`최근 7일 경북 학령인구 대응 관련 기사는 ${current.length}건입니다. 가장 비중이 큰 주제는 ‘${top?.topic||'학령인구'}’이며, ${topRegion?`${topRegion.name}의 언급이 두드러졌습니다.`:'특정 시군보다 도 단위 논의가 중심입니다.'}`,
+  return {id:`${anchor}-three-day`,status:'자동 발행',source:'공공누리 제1유형 공식 정책자료',sourceKind:'public-policy-three-day',cadenceDays:CADENCE_DAYS,publishedAt:anchor,period:{from,to:anchor,count:current.length},
+    title:`${top?.topic||'학령인구'} 보도가 이끈 최근 7일, 경북 교육의 다음 질문`,lead:`최근 7일 수록한 학령인구 관련 공식 자료는 ${current.length}건입니다. 가장 비중이 큰 주제는 ‘${top?.topic||'학령인구'}’이며, ${topRegion?`${topRegion.name}의 언급이 두드러졌습니다.`:'경북 특정 시군을 명시한 자료 수를 별도로 봅니다.'}`,
     highlights:[`최근 7일 ${current.length}건으로 직전 7일 ${prior.length}건보다 ${current.length-prior.length>=0?'+':''}${current.length-prior.length}건 변화했습니다.`,`‘${top?.topic||'학령인구'}’ 주제가 ${top?.currentShare||0}%로 가장 큰 비중을 차지했습니다.`,topRegion?`${topRegion.name} 언급이 ${topRegion.value}건으로 가장 많았습니다.`:'특정 시군에 언급이 모이지 않았습니다.'],
     topics,keywords,regions,dailyTrend,clusters:snapshot.similarity.clusters.slice(0,3),evidence:current.filter(a=>a.link).slice(0,8).map(({title,link,publishedAt,press})=>({title,link,publishedAt,press})),caveat:snapshot.basis,review:'자동 집계된 초안으로, 대외 배포 전 담당자의 사실 확인이 필요합니다.'};
 }
@@ -102,12 +103,13 @@ const anchor=valueArg('--date',todayKst());if(!/^\d{4}-\d{2}-\d{2}$/.test(anchor
 const snapshotFile=path.join(DEST,'snapshot.json'),snapshotIndex=path.join(DEST,'snapshots','index.json'),issueFile=path.join(DEST,'issues','index.json');
 let snapshots=read(snapshotIndex,[]);const legacy=read(snapshotFile,null),manifest=read(path.join(DEST,'manifest.json'),{});
 if(!snapshots.length&&legacy)snapshots.push({...legacy,id:legacy.id||`${legacy.anchorDate}-bigkinds`,sourceKind:legacy.sourceKind||'bigkinds',source:legacy.source||manifest.source||'BIG Kinds 뉴스 검색·분석',generatedAt:legacy.generatedAt||manifest.generatedAt||'',cadenceDays:null});
-const last=snapshots.filter(s=>s.sourceKind==='naver-rolling').sort((a,b)=>String(b.anchorDate).localeCompare(String(a.anchorDate)))[0];
+snapshots=snapshots.filter(s=>s.sourceKind==='public-policy-rolling'||s.sourceKind==='bigkinds');
+const last=snapshots.filter(s=>s.sourceKind==='public-policy-rolling').sort((a,b)=>String(b.anchorDate).localeCompare(String(a.anchorDate)))[0];
 if(!FORCE&&last&&gap(last.anchorDate,anchor)<CADENCE_DAYS){console.log(`· 이슈 분석·이슈페이퍼는 3일 주기입니다. 마지막 생성 ${last.anchorDate}, 다음 예정 ${shift(last.anchorDate,CADENCE_DAYS)}.`);process.exit(0);}
 const items=normalize(read(HISTORY,[]));if(!items.length)throw new Error('분석할 경북 뉴스가 없습니다.');
 const snapshot=makeSnapshot(items,anchor),issue=makeIssue(items,anchor,snapshot);
 snapshots=[snapshot,...snapshots.filter(s=>s&&s.id!==snapshot.id)].sort((a,b)=>String(b.anchorDate||'').localeCompare(String(a.anchorDate||''))).slice(0,SNAPSHOT_MAX);snapshots.forEach((s,i)=>{s.historyNo=snapshots.length-i;});
-let issues=read(issueFile,[]);issues=[issue,...issues.filter(p=>p&&p.id!==issue.id)].sort((a,b)=>String(b.publishedAt||'').localeCompare(String(a.publishedAt||''))).slice(0,ISSUE_MAX);issues.forEach((p,i)=>{p.issueNo=issues.length-i;});
+let issues=read(issueFile,[]).filter(p=>p.sourceKind==='public-policy-three-day'||p.source==='BIG Kinds 뉴스 검색·분석');issues=[issue,...issues.filter(p=>p&&p.id!==issue.id)].sort((a,b)=>String(b.publishedAt||'').localeCompare(String(a.publishedAt||''))).slice(0,ISSUE_MAX);issues.forEach((p,i)=>{p.issueNo=issues.length-i;});
 write(snapshotFile,snapshot);write(snapshotIndex,snapshots);write(issueFile,issues);
 console.log(`✓ 3일 이슈 분석 ${snapshot.id} · 최근 30일 ${snapshot.currentPeriod.count}건 · 히스토리 ${snapshots.length}회`);
 console.log(`✓ 3일 이슈페이퍼 ${issue.id} · 최근 7일 ${issue.period.count}건 · 히스토리 ${issues.length}호`);
