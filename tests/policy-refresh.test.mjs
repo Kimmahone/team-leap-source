@@ -35,6 +35,16 @@ assert.equal(first.additions.length,1);
 assert.deepEqual((await collect(first.additions,state.day,fake)).failed,[]);
 assert.deepEqual((await collect(first.additions,state.day,async url=>url.includes('List.do')?list:'<html>error</html>')).failed,['교육부 상세']);
 assert.equal((await collect(first.additions,'2027-02-01',async url=>url.includes('List.do')?list:'<html>error</html>')).failed.length,0);
+const originalFetch=globalThis.fetch;
+try {
+  let hits=0;
+  globalThis.fetch=async url=>new Response(++hits===1?'retry':(url.includes('List.do')?list:page),{status:hits===1?503:200,headers:{'content-type':'text/html'}});
+  const retried=await collect([],state.day);
+  assert.deepEqual(retried.failed,[]);
+  assert.equal(retried.lists,3);
+  assert.equal(retried.additions.length,1);
+  assert.equal(hits,5);
+}finally{globalThis.fetch=originalFetch;}
 const rows=mergeCatalog(fromCatalog(),first.additions);
 assert.equal((await collect(rows,state.day,fake)).additions.length,0);
 assert.equal((await collect(rows,state.day,async()=>{throw Error('offline')})).failed.length,3);
