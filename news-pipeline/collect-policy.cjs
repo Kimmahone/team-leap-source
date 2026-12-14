@@ -40,7 +40,8 @@ function parseDetail(html,id,ministry,today) {
     description:topic+' 관련 '+ministry+' 발표입니다. 세부 내용과 적용 대상은 원문에서 확인하세요.'};
 }
 async function get(url) {
-  const res=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(12000),headers:{Accept:'text/html','User-Agent':'TEAM-LEAP/1.0 (public education policy index)'}});
+  const {fetchRetry}=await import('../open api/net.mjs');
+  const res=await fetchRetry(url,{redirect:'error',headers:{Accept:'text/html','User-Agent':'TEAM-LEAP/1.0 (public education policy index)'}},{tries:2,timeoutMs:12000,baseDelay:850});
   if(!res.ok||!/^text\/html/i.test(res.headers.get('content-type')||''))throw Error('페이지 확인 불가 '+res.status);
   let chunks=[],size=0;
   for await(const c of res.body){if((size+=c.length)>2500000)throw Error('문서 크기 초과');chunks.push(c)}
@@ -65,6 +66,25 @@ async function collect(rows,today,request=get) {
         }catch(e){failed.push(ministry+' 상세');}
       }
     }catch(e){failed.push(ministry+' 목록');}
+  }
+  // Use a recent, already verified article to detect changes to the detail page.
+  // A diagnostic request never imports old content or follows an arbitrary URL.
+  const sample=rows.find(row=>row.license==='KOGL-1' && isTopic(row.originalTitle) &&
+    sources.some(([,m])=>row.source===m+'·대한민국 정책브리핑') &&
+    /^\d{9}$/.test(row.link.slice(-9)) && row.link===canonical(row.link.slice(-9)) &&
+    row.pubDate<=today && Date.parse(today)-Date.parse(row.pubDate)<=31*86400000);
+  if(lists && sample) {
+    const id=sample.link.slice(-9),ministry=sample.source.split('·')[0];
+    try {
+      const html=await request(canonical(id));
+      const verified=parseDetail(html,id,ministry,today);
+      if(!verified && request===get) {
+        const s=plain(html).replace(/\s+/g,'');
+        console.log('승인 원문 대조 · 이용조건 '+s.includes('이자료는텍스트에한하여공공누리제1유형(출처표시)의조건에따라이용할수있습니다')+' · 전재 '+s.includes('이자료는'+ministry+'의보도자료를전재하여제공함을알려드립니다')+' · 제한 '+/공공누리제[234]유형|공공누리가부착되지않은자료|재배포금지|무단전재금지/.test(s));
+      }
+      if(!verified || verified.pubDate!==sample.pubDate)throw Error('승인 원문 확인 필요');
+      if(request===get)console.log('공공누리 제1유형 기존 원문 재확인 완료 · '+ministry+' '+verified.pubDate);
+    }catch{failed.push(ministry+' 상세');}
   }
   return {additions,failed:[...new Set(failed)],lists,checked,excluded};
 }

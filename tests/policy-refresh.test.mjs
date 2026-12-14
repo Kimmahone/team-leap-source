@@ -20,7 +20,7 @@ assert.throws(()=>labels(template,{...state,failed:['<img>']}));
 const now=Date.parse('2026-12-13T15:01:00Z');
 assert(!labels.inPeriod('2026-12-07',7,now));
 assert(labels.inPeriod('2026-12-08',7,now));
-assert.match(labels.collectionNotice(state,[],now),/확인 완료.*추가 수록 없음/);
+assert.match(labels.collectionNotice(state,[],now),/확인 완료.*최근 7일 새로 발표된 수록 자료가 없습니다/);
 assert.match(labels.collectionNotice({...state,failed:['교육부 목록']},[],now),/교육부 목록 확인 불가/);
 assert.match(labels.collectionNotice(state,[],now+3*86400e3),/자동 확인 지연/);
 const list='<a href="/briefing/pressReleaseView.do?newsId=156000001&amp;repCode=A00002"><strong>농어촌유학 지원</strong></a>';
@@ -32,6 +32,19 @@ for(const p of [page.replace('제1유형','제4유형'),page.replace('제1유형
 const fake=async url=>url.includes('List.do')?list:page;
 const first=await collect([],state.day,fake);
 assert.equal(first.additions.length,1);
+assert.deepEqual((await collect(first.additions,state.day,fake)).failed,[]);
+assert.deepEqual((await collect(first.additions,state.day,async url=>url.includes('List.do')?list:'<html>error</html>')).failed,['교육부 상세']);
+assert.equal((await collect(first.additions,'2027-02-01',async url=>url.includes('List.do')?list:'<html>error</html>')).failed.length,0);
+const originalFetch=globalThis.fetch;
+try {
+  let hits=0;
+  globalThis.fetch=async url=>new Response(++hits===1?'retry':(url.includes('List.do')?list:page),{status:hits===1?503:200,headers:{'content-type':'text/html'}});
+  const retried=await collect([],state.day);
+  assert.deepEqual(retried.failed,[]);
+  assert.equal(retried.lists,3);
+  assert.equal(retried.additions.length,1);
+  assert.equal(hits,5);
+}finally{globalThis.fetch=originalFetch;}
 const rows=mergeCatalog(fromCatalog(),first.additions);
 assert.equal((await collect(rows,state.day,fake)).additions.length,0);
 assert.equal((await collect(rows,state.day,async()=>{throw Error('offline')})).failed.length,3);
