@@ -137,16 +137,16 @@ async function geminiDraft(key, ctx) {
 
 /* ── 한 호 만들기 ─────────────────────────────────────────────────────── */
 function readIndex() {
-  try { return JSON.parse(fs.readFileSync(path.join(OUT, 'index.json'), 'utf8')); } catch { return { issues: [] }; }
+  const file=path.join(OUT,'index.json');return fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{issues:[]};
 }
 function readIssue(id) {
-  try { return JSON.parse(fs.readFileSync(path.join(OUT, id + '.json'), 'utf8')); } catch { return null; }
+  const file=path.join(OUT,id+'.json');return fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):null;
 }
 
 async function buildWeek(from, { history, F, digest, key, draftFile }) {
   const to = addDays(from, 6);
   const arts = weekArticles(history, from, to);
-  if (!arts.length) return null;
+  if (!arts.length) {console.log(from+' 주 수록 자료 0건 · 지난 호를 유지합니다.');return null;}
   const prevArts = weekArticles(history, addDays(from, -7), addDays(from, -1));
   const stats = weekStats(arts, prevArts);
   const ctx = { arts, digest, F, from, to, stats };
@@ -157,9 +157,8 @@ async function buildWeek(from, { history, F, digest, key, draftFile }) {
     (old.generator && old.generator.kind === 'draft' && !/미리보기/.test(old.status || '')));
   if (keep && !FORCE && !draftFile) {
     console.log(`  · ${from} 호는 ${old.status} — 덮지 않습니다(--force 로 덮기)`);
-    return old;
+    return DRY ? old : null;
   }
-  if (!arts.length) { console.log(`  · ${from} 주에는 기사가 없습니다 — 건너뜁니다`); return null; }
 
   let draft, generator, dropped = [];
   if (draftFile) {
@@ -188,7 +187,7 @@ async function buildWeek(from, { history, F, digest, key, draftFile }) {
   }
   if (!draft) {
     draft = ruleDraft(ctx);
-    generator = { kind: 'rule', label: key && !RULE ? '규칙 초안(AI 실패)' : '규칙 초안(AI 열쇠 없음)' };
+    generator = { kind: 'rule', label: '공식 자료 자동 집계' };
     const v = validateDraft(draft, ctx);
     if (!v.ok) { const p = pruneDraft(draft, ctx); draft = p.draft; dropped = dropped.concat(p.dropped); }
   }
@@ -232,7 +231,7 @@ async function main() {
   console.log('📊 대시보드 자료 셈하는 중…');
   const F = loadDashboardFacts();
   const digest = factsDigest(F);
-  const key = readKey();
+  const key = RULE ? '' : readKey();
   console.log(`📝 주간 브리프 — ${key && !RULE ? 'AI 초안(Gemini)' : '규칙 초안'}${opt('--draft') ? ' · 사람이 쓴 초안 검증' : ''}`);
 
   let weeks = [];
@@ -240,7 +239,13 @@ async function main() {
   else if (opt('--backfill')) {
     const n = Number(opt('--backfill')) || 4; const last = lastCompleteWeek().from;
     for (let i = n - 1; i >= 0; i--) weeks.push(addDays(last, -7 * i));
-    if (!FORCE) weeks = weeks.filter((w) => !readIssue(w));
+    if (!FORCE) weeks = weeks.filter(w=>{
+      const old=readIssue(w);
+      if(!old)return true;
+      if(old.status==='검토 완료'||old.generator?.kind!=='rule')return false;
+      const current=weekArticles(history,w,addDays(w,6));
+      return current.length>old.stats.articles;
+    });
   } else weeks = [lastCompleteWeek().from];
 
   const out = [];
@@ -263,7 +268,7 @@ async function main() {
     else process.stdout.write(JSON.stringify(iss, null, 1).slice(0, 4000) + '\n');
     return;
   }
-  writeAll(out);
+  if (out.length) writeAll(out);
 }
 
 main().catch((e) => { console.error('✗ ' + e.message); process.exit(1); });

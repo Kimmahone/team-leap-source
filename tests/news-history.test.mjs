@@ -4,10 +4,10 @@ import path from 'node:path';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const {approvedRows,fromCatalog}=createRequire(import.meta.url)('../fetch-news.js');
+const {approvedRows,fromCatalog,mergeCatalog}=createRequire(import.meta.url)('../fetch-news.js');
 const approved=fromCatalog();
 const history=JSON.parse(fs.readFileSync(path.join(root,'news-history.json'),'utf8'));
-assert.deepEqual(history,approved,'방금 승인한 목록만 배포 데이터에 포함');
+assert.deepEqual(history,mergeCatalog(approved,history),'검토 목록과 출처를 검증한 자동 수록분만 배포');
 assert.ok(approved.length);
 const [row]=approved;
 for(const bad of [

@@ -135,9 +135,9 @@ export const TOPICS = [
   ['교육재정·교부금',  /교부금|교육재정|재정 ?위기|재정 ?악화|가용재원/],
   ['교육혁신선도지역', /교육혁신 ?선도|선도지역|선도 지역|교육발전특구/],
   ['통폐합·적정규모',  /통폐합|통합 ?운영|이음학교|적정규모|분교|학교 ?통합|폐교·폐원|폐원|재배치/],
-  ['작은학교 살리기',  /작은 ?학교|소규모 ?학교|농촌 ?(초등)?학교|(농촌|산촌|농산어촌|전북|전남|생태) ?유학|유학 ?(마을|센터|프로그램)|전학생/],
+  ['작은학교 살리기',  /작은 ?학교|소규모 ?학교|농촌 ?(초등)?학교|(농촌|농어촌|산촌|농산어촌|전북|전남|생태) ?유학|유학 ?(마을|센터|프로그램)|전학생/],
   ['대학 구조조정',    /대학|전문대|사관학교/],
-  ['지역소멸·인구',    /지역소멸|인구감소|저출생|저출산|출생|이주배경|다문화/],
+  ['지역소멸·인구',    /학령인구|교육기본통계|지역소멸|인구감소|저출생|저출산|출생|이주배경|다문화/],
   ['교원·정원',        /교원|(교사|교원) ?정원|정원 ?(감축|축소|배정)|교사 ?수/],   // «생태치유정원» 같은 정원(garden)은 빼려고 앞말을 붙입니다
   ['통학·돌봄',        /통학|스쿨버스|돌봄|늘봄|기숙/]
 ];
@@ -172,7 +172,7 @@ export function weekArticles(history, from, to) {
     const text = title + ' ' + description;
     const tps = topicsOf(text, title);
     return {
-      id: articleId(link), title, description, link, date, outlet: outletOf(link),
+      id: articleId(link), title, description, link, date, outlet: n.source || outletOf(link),
       region: primaryRegion(title, description), regions: regionsOf(text),
       topic: tps[0], topics: tps
     };
@@ -476,7 +476,7 @@ const TOPIC_PLAYBOOK = {
   '작은학교 살리기':  { metric: 'small_share_top',     facts: ['schools_under_share', 'schools_small'], why: '작은 학교를 살리는 정책은 학생 유입이 실제로 일어나야 효과가 있습니다.', ask: '경북에서 학생 유입에 성공한 작은 학교는 어디이고, 그 조건은 무엇이었는가?' },
   '지역소멸·인구':    { metric: 'births',              facts: ['births_2025', 'grade_e1_2026'], why: '출생아 감소는 6년 뒤 초1 입학생으로 그대로 옵니다.', ask: '6년 뒤 입학생 규모를 시군별로 미리 알릴 수 있는가?' },
   '교원·정원':        { metric: 'students_vs_classes', facts: ['classes_change', 'students_per_class_last'], why: '교원 정원은 학생 수를 따라가지만, 학급은 그만큼 줄지 않습니다.', ask: '학급이 남는 동안 교원 정원이 먼저 줄면 어떤 학교가 부담을 지는가?' },
-  '통학·돌봄':        { metric: 'myeon:구미',          facts: ['schools_under'], why: '학교가 멀어지면 통학과 돌봄이 학교 선택을 좌우합니다.', ask: '통폐합 뒤 통학 시간이 가장 길어지는 곳은 어디인가?' }
+  '통학·돌봄':        { facts: [], why: '돌봄을 운영해도 학생이 시설까지 오가기 어려우면 참여하기 어렵습니다.', ask: '우리 지역의 돌봄 운영 시간과 통학편이 맞는지 어떻게 확인할까요?' }
 };
 export function ruleDraft({ arts, stats, digest, F, from, to }) {
   const scope = arts.filter(inScope);
@@ -489,7 +489,7 @@ export function ruleDraft({ arts, stats, digest, F, from, to }) {
     return {
       kicker: t.topic,
       title: `${t.topic} — 이번 주 ${t.n}건${t.prev ? `(지난주 ${t.prev}건)` : ''}`,
-      what: `이번 주 이 주제로 ${t.n}건이 나왔고, 그 가운데 경북 기사는 ${gb}건입니다. 대표 기사: 「${list[0].title}」.`,
+      what: list.length===1 && list[0].description ? list[0].description : `이번 주 이 주제로 ${t.n}건이 나왔고, 그 가운데 경북 기사는 ${gb}건입니다. 대표 자료는 「${list[0].title}」입니다.`,
       why: pb.why || '', ask: pb.ask ? [pb.ask] : [], facts: (pb.facts || []).filter((k) => digest[k]),
       articles: list.slice(0, 4).map((a) => a.id)
     };
@@ -507,11 +507,11 @@ export function ruleDraft({ arts, stats, digest, F, from, to }) {
       const c = chartFor(m, F);
       return { metric: m, topic: t.topic, headline: c.caption, sub: `이번 주 「${t.topic}」 기사 ${t.n}건과 함께 볼 자료`, body: '', articles: pickArts(t.topic, 2) };
     });
-  const lead = `${weekLabel(from, to)} 학령인구 관련 기사는 ${stats.articles}건입니다` +
+  const lead = `${weekLabel(from, to)} 학령인구 관련 공식 발표는 ${stats.articles}건입니다` +
     (stats.prevArticles != null ? `(지난주 ${stats.prevArticles}건)` : '') +
-    `. 가장 많이 다룬 주제는 「${top[0] ? top[0].topic : '–'}」이고, 경북 기사 ${stats.gyeongbuk}건·다른 시·도 기사 ${stats.otherSido}건입니다.`;
+    `. ${top.length ? '주요 주제는 '+top.map(t=>'「'+t.topic+'」').join(', ')+'입니다. ' : ''}경북 ${stats.gyeongbuk}건, 다른 시·도 ${stats.otherSido}건, 전국 ${stats.national}건입니다.`;
   return {
-    title: top.length ? `이번 주는 「${top[0].topic}」 — ${top.map((t) => t.topic).slice(1).join('·')}` : '이번 주 학령인구 기사',
+    title: top.length ? `이번 주 교육정책 · ${top.map(t=>t.topic).join(' · ')}` : '이번 주 학령인구 정책자료',
     lead, leadArticles: scope.slice(0, 3).map((a) => a.id),
     takeaways: top.map((t) => `${t.topic} ${t.n}건`), numbers, issues, regions, factchecks: [], watch: []
   };

@@ -73,3 +73,21 @@ assert.deepEqual(read('issues/index.json').map(p=>p.publishedAt),['2026-09-16','
 const publicText=fs.readFileSync(path.join(dest,'snapshot.json'),'utf8')+fs.readFileSync(path.join(dest,'issues','index.json'),'utf8');
 assert.doesNotMatch(publicText,/"(?:description|body|content|persons)"\s*:/);
 console.log('✓ 3일 주기 이슈 분석·이슈페이퍼 생성 검사 통과');
+
+const beforeGap=fs.readFileSync(path.join(dest,'issues/index.json'),'utf8');
+const gap=run('2026-09-21');
+assert.equal(gap.status,0,gap.stderr);
+assert.equal(read('snapshot.json').anchorDate,'2026-09-21');
+assert.equal(fs.readFileSync(path.join(dest,'issues/index.json'),'utf8'),beforeGap);
+assert.match(gap.stdout,/이전 호를 유지/);
+const longGap=run('2026-11-01');
+assert.equal(longGap.status,0,longGap.stderr);
+assert.equal(read('snapshot.json').anchorDate,'2026-09-21');
+assert.equal(fs.readFileSync(path.join(dest,'issues/index.json'),'utf8'),beforeGap);
+add('2026-11-01',22,'포항 소규모학교 교육재정');
+fs.writeFileSync(historyFile,JSON.stringify(rows));
+assert.equal(run('2026-11-01').status,0);
+assert.equal(read('issues/index.json')[0].publishedAt,'2026-11-01');
+fs.writeFileSync(historyFile,'{broken');
+assert.notEqual(run('2026-11-05').status,0);
+console.log('✓ 7일·30일 공백, 신규 발표 이후 재개, 손상된 입력 구분 통과');

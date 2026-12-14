@@ -4,18 +4,20 @@
  "from": "2026-11-30",
  "to": "2026-12-06",
  "period": "11. 30.(월) ~ 12. 6.(일)",
- "title": "이번 주 학령인구 기사",
- "lead": "11. 30.(월) ~ 12. 6.(일) 학령인구 관련 기사는 1건입니다(지난주 0건). 가장 많이 다룬 주제는 「–」이고, 경북 기사 0건·다른 시·도 기사 0건입니다.",
+ "title": "이번 주 교육정책 · 작은학교 살리기",
+ "lead": "11. 30.(월) ~ 12. 6.(일) 학령인구 관련 공식 발표는 1건입니다(지난주 0건). 주요 주제는 「작은학교 살리기」입니다. 경북 0건, 다른 시·도 0건, 전국 1건입니다.",
  "leadArticles": [
   "a1l2lix8"
  ],
- "takeaways": [],
+ "takeaways": [
+  "작은학교 살리기 1건"
+ ],
  "status": "자동 생성 · 검토 전",
  "generator": {
   "kind": "rule",
-  "label": "규칙 초안(AI 열쇠 없음)"
+  "label": "공식 자료 자동 집계"
  },
- "builtAt": "2026-12-07T01:54:00.149Z",
+ "builtAt": "2026-12-14T02:12:56.980Z",
  "stats": {
   "articles": 1,
   "inScope": 1,
@@ -25,7 +27,7 @@
   "prevArticles": 0,
   "topics": [
    {
-    "topic": "기타",
+    "topic": "작은학교 살리기",
     "n": 1,
     "prev": 0
    }
@@ -37,8 +39,88 @@
    }
   ]
  },
- "numbers": [],
- "issues": [],
+ "numbers": [
+  {
+   "metric": "small_share_top",
+   "topic": "작은학교 살리기",
+   "headline": "적정규모 미달 학교 비율 상위 8개 시군",
+   "sub": "이번 주 「작은학교 살리기」 기사 1건과 함께 볼 자료",
+   "body": "",
+   "articles": [
+    "a1l2lix8"
+   ],
+   "chart": {
+    "type": "bars",
+    "unit": "%",
+    "caption": "적정규모 미달 학교 비율 상위 8개 시군",
+    "source": "학교알리미 2026 공시",
+    "rows": [
+     {
+      "label": "고령",
+      "value": 58.8
+     },
+     {
+      "label": "예천",
+      "value": 54.2
+     },
+     {
+      "label": "성주",
+      "value": 52.2
+     },
+     {
+      "label": "봉화",
+      "value": 50
+     },
+     {
+      "label": "영양",
+      "value": 50
+     },
+     {
+      "label": "영덕",
+      "value": 50
+     },
+     {
+      "label": "의성",
+      "value": 45.2
+     },
+     {
+      "label": "울진",
+      "value": 42.3
+     }
+    ]
+   }
+  }
+ ],
+ "issues": [
+  {
+   "kicker": "작은학교 살리기",
+   "title": "작은학교 살리기 — 이번 주 1건",
+   "what": "농어촌유학 운영 사례와 지자체·교육청의 협력 과제를 논의하는 12월 3일 포럼을 안내했다. 발표 자료에 따르면 2025년 전국 참여 규모는 176개교, 1,128명이었다.",
+   "why": "작은 학교를 살리는 정책은 학생 유입이 실제로 일어나야 효과가 있습니다.",
+   "ask": [
+    "경북에서 학생 유입에 성공한 작은 학교는 어디이고, 그 조건은 무엇이었는가?"
+   ],
+   "facts": [
+    {
+     "key": "schools_under_share",
+     "label": "적정규모 미달 비율",
+     "value": 25,
+     "unit": "%",
+     "src": "학교알리미 2026 공시"
+    },
+    {
+     "key": "schools_small",
+     "label": "소규모 학교",
+     "value": 138,
+     "unit": "곳",
+     "src": "학교알리미 2026 공시"
+    }
+   ],
+   "articles": [
+    "a1l2lix8"
+   ]
+  }
+ ],
  "regions": [],
  "factchecks": [],
  "watch": [],
@@ -46,11 +128,11 @@
   {
    "id": "a1l2lix8",
    "title": "농어촌유학 활성화 토론회 공동 개최",
-   "outlet": "mafra.go.kr",
+   "outlet": "농림축산식품부 농촌사회서비스과·교육부",
    "date": "2026-12-02",
    "link": "https://www.mafra.go.kr/home/5109/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGaG9tZSUyRjc5MiUyRjU4MjQ3NCUyRmFydGNsVmlldy5kbyUzRg%3D%3D",
    "region": "전국",
-   "topic": "기타",
+   "topic": "작은학교 살리기",
    "cited": true,
    "inScope": true
   }

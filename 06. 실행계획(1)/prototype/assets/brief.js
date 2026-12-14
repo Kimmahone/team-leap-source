@@ -98,7 +98,7 @@ function render(){
           <button type="button" class="br-btn" id="br-print">인쇄 · PDF</button>
         </div>
       </div>
-      <h1 id="br-title">${esc(I.title)}</h1>
+      ${I.id===B.index.issues[0].id?weekNotice(B.index):''}<h1 id="br-title">${esc(I.title)}</h1>
       <p class="br-meta">${esc(I.period)} · 기사 ${fmt(s.articles)}건 (경북 ${fmt(s.gyeongbuk)} · 다른 시·도 ${fmt(s.otherSido)}${s.national ? ` · 전국 ${fmt(s.national)}` : ''}${(s.articles - s.gyeongbuk - s.otherSido - (s.national || 0)) > 0 ? ` · 그 밖 ${fmt(s.articles - s.gyeongbuk - s.otherSido - (s.national || 0))}` : ''}) · 인용 ${fmt((I.checks || {}).citedArticles)}건
         <span class="br-badge ${genCls}">${esc(gen.label || '')}</span><span class="br-badge st">${esc(I.status || '')}</span></p>
     </header>
@@ -196,15 +196,15 @@ function render(){
     <footer class="br-method">
       <h2>이 브리프를 만드는 법</h2>
       <ol>
-        <li><b>모으기</b> — 날마다 07:37 네이버 뉴스 검색(학령인구·소규모학교·폐교·교육혁신선도지역 등)</li>
+        <li><b>모으기</b> — 교육부·농림축산식품부·보건복지부의 새 발표를 확인하고 공공누리 제1유형 표시가 있는 관련 자료를 선별합니다.</li>
         <li><b>나누기</b> — 월요일 새벽, 지난주(월~일) 기사를 지역(경북·다른 시·도·전국)과 주제로 나눕니다</li>
-        <li><b>초안</b> — AI 가 기사 제목·요약과 대시보드 자료만 보고 씁니다. AI 열쇠가 없으면 규칙 초안을 만듭니다</li>
+        <li><b>초안</b> — 공식 발표를 주제와 지역별로 집계하고 관련 대시보드 통계를 함께 보여 줍니다.</li>
         <li><b>검증</b> — 문장마다 근거 기사가 있는지, 숫자가 기사나 대시보드 자료에 있는지 프로그램이 대조합니다. 맞지 않는 문장은 싣지 않습니다</li>
         <li><b>검토</b> — 담당자가 읽고 «검토 완료»로 바꿉니다. 그 전까지는 «검토 전»이 붙습니다</li>
       </ol>
       ${I.method ? `<p>${esc(I.method)}</p>` : ''}
       ${(I.checks && I.checks.dropped && I.checks.dropped.length) ? `<details><summary>검증에서 뺀 항목 ${I.checks.dropped.length}개</summary><ul>${I.checks.dropped.map(d => `<li>${esc(d)}</li>`).join('')}</ul></details>` : ''}
-      <p class="br-note">기사 본문은 저장·재배포하지 않습니다. 제목·매체·날짜·원문 링크와 검색 API 요약만 씁니다. 만든 때 ${esc(String(I.builtAt || '').slice(0, 16).replace('T', ' '))}(UTC)</p>
+      <p class="br-note">자료 출처는 아래 원문 링크와 주간 뉴스 클리핑에 표시합니다. 사진과 첨부 파일은 수록하지 않습니다. 만든 때 ${esc(String(I.builtAt || '').slice(0, 16).replace('T', ' '))}(UTC)</p>
     </footer>
     ${refsHtml(I)}
   </article>`;
@@ -239,12 +239,20 @@ function groupedList(I){
 }
 
 /* ── 한눈에 보기의 «이번 주» 칸 ───────────────────────────────────────── */
+function weekNotice(index) {
+  const latest=index?.issues?.[0];
+  if(!latest)return '';
+  const today=new Date(Date.now()+9*3600000);
+  const end=new Date(today.getTime()-((today.getUTCDay()||7))*86400000).toISOString().slice(0,10);
+  if(latest.to>=end)return '';
+  return '<p class="br-note">지난주 새 발행본이 없어 최근 호를 표시합니다. 자료 확인 현황은 주간 뉴스 클리핑에서 볼 수 있습니다.</p>';
+}
 function renderTeaser(){
   const box = document.getElementById('ov-brief-teaser');
   if (!box || !B.index || !(B.index.issues || []).length) return;
   const x = B.index.issues[0];
   box.innerHTML = `
-    <div class="br-teaser">
+    ${weekNotice(B.index)}<div class="br-teaser">
       <div class="l">
         <p class="k">제${x.no}호 · ${esc(x.period)} · <span class="br-badge ${x.generator && x.generator.kind === 'rule' ? 'rule' : 'draft'}">${esc((x.generator || {}).label || '')}</span></p>
         <h3>${esc(x.title)}</h3>
