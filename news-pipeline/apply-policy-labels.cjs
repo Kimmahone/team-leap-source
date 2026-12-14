@@ -61,7 +61,7 @@ function collectionNotice(state,rows,now=Date.now()){
   const warn=delay||state.failed.length;
   const lead=delay?'자동 확인 지연 · 마지막 시도 '+state.day:
     state.failed.length?state.day+' 확인 지연 · '+state.failed.join(', ')+' 확인 불가. 확인된 자료만 표시합니다.':
-    state.day+' 공식 발표 목록 확인 완료 · '+(state.added?'신규 수록 '+state.added+'건':'추가 수록 없음');
+    state.day+' 공식 발표 목록 확인 완료'+(state.added?' · 신규 수록 '+state.added+'건':'');
   return '<div class="news-stale'+(warn?' news-stale-hard':'')+'"'+(warn?'':' style="background:var(--card);border-color:var(--line);color:var(--ink)"')+'><b>'+lead+'</b> · '+tail+'</div>';
 }
 module.exports = function policyLabels(html,state=statusData()) {
@@ -69,6 +69,8 @@ module.exports = function policyLabels(html,state=statusData()) {
     if (!before || !html.includes(before) || html.indexOf(before)!==html.lastIndexOf(before)) throw Error('공식 정책자료 표시 위치를 찾지 못했습니다.');
     html=html.replace(before,()=>after);
   }
+  // On the news page keep the tools in normal flow so wrapping never covers the heading.
+  html=html.replace('</style>', '@media screen and (min-width:721px){.main:has(> #view-news:not([hidden])) > .top-tools{position:static;flex-wrap:wrap;justify-content:flex-end;margin-bottom:16px}}\n</style>');
   const start=html.indexOf('  function newsStaleDays() {');
   const end=html.indexOf('  window.dashboardNewsExport =',start);
   const filter=html.indexOf('  function withinDays(pubDate, days) {');

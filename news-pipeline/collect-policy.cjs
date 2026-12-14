@@ -66,6 +66,20 @@ async function collect(rows,today,request=get) {
       }
     }catch(e){failed.push(ministry+' 목록');}
   }
+  // Use a recent, already verified article to detect changes to the detail page.
+  // A diagnostic request never imports old content or follows an arbitrary URL.
+  const sample=rows.find(row=>row.license==='KOGL-1' && isTopic(row.originalTitle) &&
+    sources.some(([,m])=>row.source===m+'·대한민국 정책브리핑') &&
+    /^\d{9}$/.test(row.link.slice(-9)) && row.link===canonical(row.link.slice(-9)) &&
+    row.pubDate<=today && Date.parse(today)-Date.parse(row.pubDate)<=31*86400000);
+  if(lists && sample) {
+    const id=sample.link.slice(-9),ministry=sample.source.split('·')[0];
+    try {
+      const verified=parseDetail(await request(canonical(id)),id,ministry,today);
+      if(!verified || verified.pubDate!==sample.pubDate)throw Error('승인 원문 확인 필요');
+      if(request===get)console.log('공공누리 제1유형 기존 원문 재확인 완료 · '+ministry+' '+verified.pubDate);
+    }catch{failed.push(ministry+' 상세');}
+  }
   return {additions,failed:[...new Set(failed)],lists,checked,excluded};
 }
 module.exports={parseList,parseDetail,collect,isTopic};
