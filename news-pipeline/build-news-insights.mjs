@@ -22,8 +22,8 @@ const TOPICS=[
   ['교육재정',/교부금|교육재정|교육 ?예산|내국세/],
   ['교원·정원',/교원|교사 ?수|배치 ?기준|임용 ?절벽/],
   ['통학·돌봄',/통학|스쿨버스|돌봄|늘봄|기숙/],
-  ['지역소멸·인구',/지역소멸|인구감소|저출생|저출산|학령인구|학생 ?수 ?감소/],
-  ['교육혁신·특구',/교육발전특구|교육혁신|미래교육|농어촌 ?유학|자유학구제/]
+  ['지역소멸·인구',/지역소멸|인구감소|저출생|저출산|학령인구|학생 ?수 ?감소|교육기본통계/],
+  ['교육혁신·특구',/교육발전특구|교육혁신|미래교육|농[산어]*촌 ?(?:유학|학교|교육|참 좋은 학교)|자유학구제/]
 ];
 const REGIONS=[
   ['포항시',/포항/],['경주시',/경주/],['김천시',/김천/],['안동시',/안동/],['구미시',/구미/],['영주시',/영주/],
@@ -34,7 +34,7 @@ const REGIONS=[
 const GYEONGBUK=/경북|경상북도|포항|경주|김천|안동|구미|영주|영천|문경|경산|의성|청송|영덕|성주(?!들|신)|칠곡|예천|봉화|울진|울릉|고령군|영양군|상주시|청도군/;
 const STOP=new Set('경북 경상북도 경북교육청 교육청 학생 학교 교육 관련 대상 사업 추진 지원 계획 운영 개최 지난 이번 통해 위해 대한 등을 가운데 기자 뉴스 지역 감소 인구 기사 교사 대구'.split(' '));
 
-function read(file,fallback){try{return JSON.parse(fs.readFileSync(file,'utf8'));}catch{return fallback;}}
+function read(file,fallback){if(!fs.existsSync(file))return fallback;return JSON.parse(fs.readFileSync(file,'utf8'));}
 function write(file,data){fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,JSON.stringify(data,null,2)+'\n');}
 function clean(v){return String(v||'').replace(/<[^>]+>/g,' ').replace(/&(?:quot|apos|amp|lt|gt|nbsp);/g,' ').replace(/\s+/g,' ').trim();}
 function zonedDay(date){const parts=Object.fromEntries(new Intl.DateTimeFormat('en',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date).map(p=>[p.type,p.value]));return `${parts.year}-${parts.month}-${parts.day}`;}
@@ -90,11 +90,11 @@ function makeSnapshot(items,anchor){
 }
 function makeIssue(items,anchor,snapshot){
   const from=shift(anchor,-6),priorTo=shift(from,-1),priorFrom=shift(priorTo,-6),current=items.filter(a=>inDays(a,from,anchor)),prior=items.filter(a=>inDays(a,priorFrom,priorTo));
-  if(!current.length)throw new Error('최근 7일 경북 관련 기사가 없어 이슈페이퍼를 만들지 않습니다.');
+  if(!current.length)return null;
   const topics=topicRows(current,prior),priorKeys=new Map(count(prior.flatMap(a=>a.keywords))),keywords=count(current.flatMap(a=>a.keywords)).slice(0,18).map(([name,value])=>({name,value,prior:priorKeys.get(name)||0,change:value-(priorKeys.get(name)||0)})),regions=count(current.flatMap(a=>a.regions)).slice(0,10).map(([name,value])=>({name,value})),top=topics[0],topRegion=regions[0];
   const dailyTrend=[];for(let i=6;i>=0;i--){const date=shift(anchor,-i);dailyTrend.push({date,total:current.filter(a=>a.publishedAt===date).length});}
   return {id:`${anchor}-three-day`,status:'자동 발행',source:'공공누리 제1유형 공식 정책자료',sourceKind:'public-policy-three-day',cadenceDays:CADENCE_DAYS,publishedAt:anchor,period:{from,to:anchor,count:current.length},
-    title:`${top?.topic||'학령인구'} 보도가 이끈 최근 7일, 경북 교육의 다음 질문`,lead:`최근 7일 수록한 학령인구 관련 공식 자료는 ${current.length}건입니다. 가장 비중이 큰 주제는 ‘${top?.topic||'학령인구'}’이며, ${topRegion?`${topRegion.name}의 언급이 두드러졌습니다.`:'경북 특정 시군을 명시한 자료 수를 별도로 봅니다.'}`,
+    title:`${top?.topic||'학령인구'} 관련 공식 발표와 경북 교육의 과제`,lead:`최근 7일 수록한 학령인구 관련 공식 자료는 ${current.length}건입니다. 가장 비중이 큰 주제는 ‘${top?.topic||'학령인구'}’이며, ${topRegion?`${topRegion.name}의 언급이 두드러졌습니다.`:'경북 특정 시군을 명시한 자료 수를 별도로 봅니다.'}`,
     highlights:[`최근 7일 ${current.length}건으로 직전 7일 ${prior.length}건보다 ${current.length-prior.length>=0?'+':''}${current.length-prior.length}건 변화했습니다.`,`‘${top?.topic||'학령인구'}’ 주제가 ${top?.currentShare||0}%로 가장 큰 비중을 차지했습니다.`,topRegion?`${topRegion.name} 언급이 ${topRegion.value}건으로 가장 많았습니다.`:'특정 시군에 언급이 모이지 않았습니다.'],
     topics,keywords,regions,dailyTrend,clusters:snapshot.similarity.clusters.slice(0,3),evidence:current.filter(a=>a.link).slice(0,8).map(({title,link,publishedAt,press})=>({title,link,publishedAt,press})),caveat:snapshot.basis,review:'자동 집계된 초안으로, 대외 배포 전 담당자의 사실 확인이 필요합니다.'};
 }
@@ -106,10 +106,14 @@ if(!snapshots.length&&legacy)snapshots.push({...legacy,id:legacy.id||`${legacy.a
 snapshots=snapshots.filter(s=>s.sourceKind==='public-policy-rolling'||s.sourceKind==='bigkinds');
 const last=snapshots.filter(s=>s.sourceKind==='public-policy-rolling').sort((a,b)=>String(b.anchorDate).localeCompare(String(a.anchorDate)))[0];
 if(!FORCE&&last&&gap(last.anchorDate,anchor)<CADENCE_DAYS){console.log(`· 이슈 분석·이슈페이퍼는 3일 주기입니다. 마지막 생성 ${last.anchorDate}, 다음 예정 ${shift(last.anchorDate,CADENCE_DAYS)}.`);process.exit(0);}
-const items=normalize(read(HISTORY,[]));if(!items.length)throw new Error('분석할 경북 뉴스가 없습니다.');
+const items=normalize(read(HISTORY,[]));if(!items.length){console.log('분석 대상 0건 · 기존 분석과 이슈페이퍼를 유지합니다.');process.exit(0);}
 const snapshot=makeSnapshot(items,anchor),issue=makeIssue(items,anchor,snapshot);
+if(!snapshot.currentPeriod.count){console.log('최근 30일 분석 대상 0건 · 기존 발행본을 유지합니다.');process.exit(0);}
 snapshots=[snapshot,...snapshots.filter(s=>s&&s.id!==snapshot.id)].sort((a,b)=>String(b.anchorDate||'').localeCompare(String(a.anchorDate||''))).slice(0,SNAPSHOT_MAX);snapshots.forEach((s,i)=>{s.historyNo=snapshots.length-i;});
+if(issue){
 let issues=read(issueFile,[]).filter(p=>p.sourceKind==='public-policy-three-day'||p.source==='BIG Kinds 뉴스 검색·분석');issues=[issue,...issues.filter(p=>p&&p.id!==issue.id)].sort((a,b)=>String(b.publishedAt||'').localeCompare(String(a.publishedAt||''))).slice(0,ISSUE_MAX);issues.forEach((p,i)=>{p.issueNo=issues.length-i;});
-write(snapshotFile,snapshot);write(snapshotIndex,snapshots);write(issueFile,issues);
+write(issueFile,issues);
+}else console.log('최근 7일 신규 자료 0건 · 이슈페이퍼는 이전 호를 유지합니다.');
+write(snapshotFile,snapshot);write(snapshotIndex,snapshots);
 console.log(`✓ 3일 이슈 분석 ${snapshot.id} · 최근 30일 ${snapshot.currentPeriod.count}건 · 히스토리 ${snapshots.length}회`);
-console.log(`✓ 3일 이슈페이퍼 ${issue.id} · 최근 7일 ${issue.period.count}건 · 히스토리 ${issues.length}호`);
+if(issue)console.log(`✓ 3일 이슈페이퍼 ${issue.id} · 최근 7일 ${issue.period.count}건 · 히스토리 ${read(issueFile,[]).length}호`);

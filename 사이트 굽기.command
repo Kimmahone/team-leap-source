@@ -176,8 +176,8 @@ const fs = require('fs');
 const [target, src] = process.argv.slice(2);
 let raw;
 try { raw = JSON.parse(fs.readFileSync(src, 'utf8')); }
-catch (e) { console.log('  ⚠ news-history.json 을 읽지 못했습니다 — 뉴스 없이 굽습니다: ' + e.message); process.exit(0); }
-if (!Array.isArray(raw)) { console.log('  ⚠ news-history.json 이 배열이 아닙니다 — 뉴스 없이 굽습니다.'); process.exit(0); }
+catch (e) { throw Error('뉴스 자료 파일을 읽을 수 없습니다.'); }
+if (!Array.isArray(raw)||!raw.length) throw Error('공식 자료 배열을 확인해 주세요.');
 
 /* 화면에 쓰는 네 칸만 남깁니다. 쓰지 않는 값을 굽지 않습니다.
    히스토리 전체를 심습니다 — 기간 필터가 이것을 걸러 보여 줍니다. */
