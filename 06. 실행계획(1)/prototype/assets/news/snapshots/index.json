@@ -1,5 +1,383 @@
 [
   {
+    "id": "2026-12-17-public-policy-rolling",
+    "sourceKind": "public-policy-rolling",
+    "source": "공공누리 제1유형 공식 정책자료 · 3일 주기 분석",
+    "generatedAt": "2026-12-17T02:52:33.863Z",
+    "cadenceDays": 3,
+    "basis": "선별한 공식 발표의 집계이며 언론 전체의 관심이나 실제 학생 수·학교 수의 증감을 뜻하지 않습니다.",
+    "anchorDate": "2026-12-17",
+    "totalArticles": 7,
+    "coverage": {
+      "from": "2026-06-10",
+      "to": "2026-12-09"
+    },
+    "currentPeriod": {
+      "from": "2026-11-18",
+      "to": "2026-12-17",
+      "count": 2
+    },
+    "priorPeriod": {
+      "from": "2026-10-19",
+      "to": "2026-11-17",
+      "count": 2
+    },
+    "topics": [
+      {
+        "topic": "통학·돌봄",
+        "current": 1,
+        "prior": 0,
+        "currentShare": 50,
+        "priorShare": 0,
+        "changePp": 50
+      },
+      {
+        "topic": "교육혁신·특구",
+        "current": 1,
+        "prior": 2,
+        "currentShare": 50,
+        "priorShare": 100,
+        "changePp": -50
+      },
+      {
+        "topic": "통폐합·적정규모",
+        "current": 0,
+        "prior": 0,
+        "currentShare": 0,
+        "priorShare": 0,
+        "changePp": 0
+      },
+      {
+        "topic": "교육재정",
+        "current": 0,
+        "prior": 0,
+        "currentShare": 0,
+        "priorShare": 0,
+        "changePp": 0
+      },
+      {
+        "topic": "교원·정원",
+        "current": 0,
+        "prior": 0,
+        "currentShare": 0,
+        "priorShare": 0,
+        "changePp": 0
+      },
+      {
+        "topic": "지역소멸·인구",
+        "current": 0,
+        "prior": 0,
+        "currentShare": 0,
+        "priorShare": 0,
+        "changePp": 0
+      }
+    ],
+    "weeklyTrend": [
+      {
+        "from": "2026-09-25",
+        "to": "2026-10-01",
+        "total": 0,
+        "topics": {
+          "통폐합·적정규모": 0,
+          "교육재정": 0,
+          "교원·정원": 0,
+          "통학·돌봄": 0,
+          "지역소멸·인구": 0,
+          "교육혁신·특구": 0
+        }
+      },
+      {
+        "from": "2026-10-02",
+        "to": "2026-10-08",
+        "total": 0,
+        "topics": {
+          "통폐합·적정규모": 0,
+          "교육재정": 0,
+          "교원·정원": 0,
+          "통학·돌봄": 0,
+          "지역소멸·인구": 0,
+          "교육혁신·특구": 0
+        }
+      },
+      {
+        "from": "2026-10-09",
+        "to": "2026-10-15",
+        "total": 0,
+        "topics": {
+          "통폐합·적정규모": 0,
+          "교육재정": 0,
+          "교원·정원": 0,
+          "통학·돌봄": 0,
+          "지역소멸·인구": 0,
+          "교육혁신·특구": 0
+        }
+      },
+      {
+        "from": "2026-10-16",
+        "to": "2026-10-22",
+        "total": 0,
+        "topics": {
+          "통폐합·적정규모": 0,
+          "교육재정": 0,
+          "교원·정원": 0,
+          "통학·돌봄": 0,
+          "지역소멸·인구": 0,
+          "교육혁신·특구": 0
+        }
+      },
+      {
+        "from": "2026-10-23",
+        "to": "2026-10-29",
+        "total": 1,
+        "topics": {
+          "통폐합·적정규모": 0,
+          "교육재정": 0,
+          "교원·정원": 0,
+          "통학·돌봄": 0,
+          "지역소멸·인구": 0,
+          "교육혁신·특구": 1
+        }
+      },
+      {
+        "from": "2026-10-30",
+        "to": "2026-11-05",
+        "total": 1,
+        "topics": {
+          "통폐합·적정규모": 0,
+          "교육재정": 0,
+          "교원·정원": 0,
+          "통학·돌봄": 0,
+          "지역소멸·인구": 0,
+          "교육혁신·특구": 1
+        }
+      },
+      {
+        "from": "2026-11-06",
+        "to": "2026-11-12",
+        "total": 0,
+        "topics": {
+          "통폐합·적정규모": 0,
+          "교육재정": 0,
+          "교원·정원": 0,
+          "통학·돌봄": 0,
+          "지역소멸·인구": 0,
+          "교육혁신·특구": 0
+        }
+      },
+      {
+        "from": "2026-11-13",
+        "to": "2026-11-19",
+        "total": 0,
+        "topics": {
+          "통폐합·적정규모": 0,
+          "교육재정": 0,
+          "교원·정원": 0,
+          "통학·돌봄": 0,
+          "지역소멸·인구": 0,
+          "교육혁신·특구": 0
+        }
+      },
+      {
+        "from": "2026-11-20",
+        "to": "2026-11-26",
+        "total": 0,
+        "topics": {
+          "통폐합·적정규모": 0,
+          "교육재정": 0,
+          "교원·정원": 0,
+          "통학·돌봄": 0,
+          "지역소멸·인구": 0,
+          "교육혁신·특구": 0
+        }
+      },
+      {
+        "from": "2026-11-27",
+        "to": "2026-12-03",
+        "total": 1,
+        "topics": {
+          "통폐합·적정규모": 0,
+          "교육재정": 0,
+          "교원·정원": 0,
+          "통학·돌봄": 0,
+          "지역소멸·인구": 0,
+          "교육혁신·특구": 1
+        }
+      },
+      {
+        "from": "2026-12-04",
+        "to": "2026-12-10",
+        "total": 1,
+        "topics": {
+          "통폐합·적정규모": 0,
+          "교육재정": 0,
+          "교원·정원": 0,
+          "통학·돌봄": 1,
+          "지역소멸·인구": 0,
+          "교육혁신·특구": 0
+        }
+      },
+      {
+        "from": "2026-12-11",
+        "to": "2026-12-17",
+        "total": 0,
+        "topics": {
+          "통폐합·적정규모": 0,
+          "교육재정": 0,
+          "교원·정원": 0,
+          "통학·돌봄": 0,
+          "지역소멸·인구": 0,
+          "교육혁신·특구": 0
+        }
+      }
+    ],
+    "keywords": [
+      {
+        "name": "겨울방학",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "공동",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "농어촌유학",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "신청",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "안내",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "초등학생",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "토론회",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "틈새돌봄",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "활성화",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      }
+    ],
+    "keywordCloud": [
+      {
+        "name": "겨울방학",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "공동",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "농어촌유학",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "신청",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "안내",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "초등학생",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "토론회",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "틈새돌봄",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "활성화",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      }
+    ],
+    "regions": [],
+    "regionSignals": [],
+    "similarity": {
+      "method": "기사 제목 TF-IDF 벡터화 → 코사인 유사도 0.28 이상 묶음",
+      "documents": 2,
+      "clusterCount": 0,
+      "grouped": 0,
+      "unclustered": 2,
+      "threshold": 0.28,
+      "clusters": []
+    },
+    "evidence": [
+      {
+        "id": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792902",
+        "title": "겨울방학 초등학생 틈새돌봄 신청 안내",
+        "link": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792902",
+        "publishedAt": "2026-12-09",
+        "press": "보건복지부·대한민국 정책브리핑",
+        "topics": [
+          "통학·돌봄"
+        ]
+      },
+      {
+        "id": "https://www.mafra.go.kr/home/5109/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGaG9tZSUyRjc5MiUyRjU4MjQ3NCUyRmFydGNsVmlldy5kbyUzRg%3D%3D",
+        "title": "농어촌유학 활성화 토론회 공동 개최",
+        "link": "https://www.mafra.go.kr/home/5109/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGaG9tZSUyRjc5MiUyRjU4MjQ3NCUyRmFydGNsVmlldy5kbyUzRg%3D%3D",
+        "publishedAt": "2026-12-02",
+        "press": "농림축산식품부 농촌사회서비스과·교육부",
+        "topics": [
+          "교육혁신·특구"
+        ]
+      }
+    ],
+    "historyNo": 5
+  },
+  {
     "id": "2026-12-14-public-policy-rolling",
     "sourceKind": "public-policy-rolling",
     "source": "공공누리 제1유형 공식 정책자료 · 3일 주기 분석",
