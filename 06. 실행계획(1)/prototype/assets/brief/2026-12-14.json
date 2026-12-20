@@ -1,0 +1,78 @@
+{
+ "id": "2026-12-14",
+ "no": 3,
+ "from": "2026-12-14",
+ "to": "2026-12-20",
+ "period": "12. 14.(월) ~ 12. 20.(일)",
+ "title": "이번 주 교육정책 · 통학·돌봄",
+ "lead": "12. 14.(월) ~ 12. 20.(일) 학령인구 관련 공식 발표는 1건입니다(지난주 1건). 주요 주제는 「통학·돌봄」입니다. 경북 0건, 다른 시·도 0건, 전국 0건입니다.",
+ "leadArticles": [
+  "aw2hnd7"
+ ],
+ "takeaways": [
+  "통학·돌봄 1건"
+ ],
+ "status": "자동 생성 · 검토 전",
+ "generator": {
+  "kind": "rule",
+  "label": "공식 자료 자동 집계"
+ },
+ "builtAt": "2026-12-20T23:30:09.257Z",
+ "stats": {
+  "articles": 1,
+  "inScope": 1,
+  "gyeongbuk": 0,
+  "otherSido": 0,
+  "national": 0,
+  "prevArticles": 1,
+  "topics": [
+   {
+    "topic": "통학·돌봄",
+    "n": 1,
+    "prev": 1
+   }
+  ],
+  "regions": [
+   {
+    "region": "기타",
+    "n": 1
+   }
+  ]
+ },
+ "numbers": [],
+ "issues": [
+  {
+   "kicker": "통학·돌봄",
+   "title": "통학·돌봄 — 이번 주 1건(지난주 1건)",
+   "what": "학교와 지역의 돌봄 관련 보건복지부 발표입니다. 세부 내용과 적용 대상은 원문에서 확인하세요.",
+   "why": "돌봄을 운영해도 학생이 시설까지 오가기 어려우면 참여하기 어렵습니다.",
+   "ask": [
+    "우리 지역의 돌봄 운영 시간과 통학편이 맞는지 어떻게 확인할까요?"
+   ],
+   "facts": [],
+   "articles": [
+    "aw2hnd7"
+   ]
+  }
+ ],
+ "regions": [],
+ "factchecks": [],
+ "watch": [],
+ "articles": [
+  {
+   "id": "aw2hnd7",
+   "title": "조기발견부터 돌봄까지, 2027년 장애아동&middot;가족 지원 사업 성과 공유",
+   "outlet": "보건복지부·대한민국 정책브리핑",
+   "date": "2026-12-18",
+   "link": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794427",
+   "region": "기타",
+   "topic": "통학·돌봄",
+   "cited": true,
+   "inScope": true
+  }
+ ],
+ "checks": {
+  "dropped": [],
+  "citedArticles": 1
+ }
+}
