@@ -1,5 +1,431 @@
 [
   {
+    "id": "2027-01-01-public-policy-rolling",
+    "sourceKind": "public-policy-rolling",
+    "source": "공공누리 제1유형 공식 정책자료 · 3일 주기 분석",
+    "generatedAt": "2027-01-01T03:17:50.765Z",
+    "cadenceDays": 3,
+    "basis": "선별한 공식 발표의 집계이며 언론 전체의 관심이나 실제 학생 수·학교 수의 증감을 뜻하지 않습니다.",
+    "anchorDate": "2027-01-01",
+    "totalArticles": 8,
+    "coverage": {
+      "from": "2026-06-10",
+      "to": "2026-12-18"
+    },
+    "currentPeriod": {
+      "from": "2026-12-03",
+      "to": "2027-01-01",
+      "count": 2
+    },
+    "priorPeriod": {
+      "from": "2026-11-03",
+      "to": "2026-12-02",
+      "count": 2
+    },
+    "topics": [
+      {
+        "topic": "통학·돌봄",
+        "current": 2,
+        "prior": 0,
+        "currentShare": 100,
+        "priorShare": 0,
+        "changePp": 100
+      },
+      {
+        "topic": "통폐합·적정규모",
+        "current": 0,
+        "prior": 0,
+        "currentShare": 0,
+        "priorShare": 0,
+        "changePp": 0
+      },
+      {
+        "topic": "교육재정",
+        "current": 0,
+        "prior": 0,
+        "currentShare": 0,
+        "priorShare": 0,
+        "changePp": 0
+      },
+      {
+        "topic": "교원·정원",
+        "current": 0,
+        "prior": 0,
+        "currentShare": 0,
+        "priorShare": 0,
+        "changePp": 0
+      },
+      {
+        "topic": "지역소멸·인구",
+        "current": 0,
+        "prior": 0,
+        "currentShare": 0,
+        "priorShare": 0,
+        "changePp": 0
+      },
+      {
+        "topic": "교육혁신·특구",
+        "current": 0,
+        "prior": 2,
+        "currentShare": 0,
+        "priorShare": 100,
+        "changePp": -100
+      }
+    ],
+    "weeklyTrend": [
+      {
+        "from": "2026-10-10",
+        "to": "2026-10-16",
+        "total": 0,
+        "topics": {
+          "통폐합·적정규모": 0,
+          "교육재정": 0,
+          "교원·정원": 0,
+          "통학·돌봄": 0,
+          "지역소멸·인구": 0,
+          "교육혁신·특구": 0
+        }
+      },
+      {
+        "from": "2026-10-17",
+        "to": "2026-10-23",
+        "total": 0,
+        "topics": {
+          "통폐합·적정규모": 0,
+          "교육재정": 0,
+          "교원·정원": 0,
+          "통학·돌봄": 0,
+          "지역소멸·인구": 0,
+          "교육혁신·특구": 0
+        }
+      },
+      {
+        "from": "2026-10-24",
+        "to": "2026-10-30",
+        "total": 1,
+        "topics": {
+          "통폐합·적정규모": 0,
+          "교육재정": 0,
+          "교원·정원": 0,
+          "통학·돌봄": 0,
+          "지역소멸·인구": 0,
+          "교육혁신·특구": 1
+        }
+      },
+      {
+        "from": "2026-10-31",
+        "to": "2026-11-06",
+        "total": 1,
+        "topics": {
+          "통폐합·적정규모": 0,
+          "교육재정": 0,
+          "교원·정원": 0,
+          "통학·돌봄": 0,
+          "지역소멸·인구": 0,
+          "교육혁신·특구": 1
+        }
+      },
+      {
+        "from": "2026-11-07",
+        "to": "2026-11-13",
+        "total": 0,
+        "topics": {
+          "통폐합·적정규모": 0,
+          "교육재정": 0,
+          "교원·정원": 0,
+          "통학·돌봄": 0,
+          "지역소멸·인구": 0,
+          "교육혁신·특구": 0
+        }
+      },
+      {
+        "from": "2026-11-14",
+        "to": "2026-11-20",
+        "total": 0,
+        "topics": {
+          "통폐합·적정규모": 0,
+          "교육재정": 0,
+          "교원·정원": 0,
+          "통학·돌봄": 0,
+          "지역소멸·인구": 0,
+          "교육혁신·특구": 0
+        }
+      },
+      {
+        "from": "2026-11-21",
+        "to": "2026-11-27",
+        "total": 0,
+        "topics": {
+          "통폐합·적정규모": 0,
+          "교육재정": 0,
+          "교원·정원": 0,
+          "통학·돌봄": 0,
+          "지역소멸·인구": 0,
+          "교육혁신·특구": 0
+        }
+      },
+      {
+        "from": "2026-11-28",
+        "to": "2026-12-04",
+        "total": 1,
+        "topics": {
+          "통폐합·적정규모": 0,
+          "교육재정": 0,
+          "교원·정원": 0,
+          "통학·돌봄": 0,
+          "지역소멸·인구": 0,
+          "교육혁신·특구": 1
+        }
+      },
+      {
+        "from": "2026-12-05",
+        "to": "2026-12-11",
+        "total": 1,
+        "topics": {
+          "통폐합·적정규모": 0,
+          "교육재정": 0,
+          "교원·정원": 0,
+          "통학·돌봄": 1,
+          "지역소멸·인구": 0,
+          "교육혁신·특구": 0
+        }
+      },
+      {
+        "from": "2026-12-12",
+        "to": "2026-12-18",
+        "total": 1,
+        "topics": {
+          "통폐합·적정규모": 0,
+          "교육재정": 0,
+          "교원·정원": 0,
+          "통학·돌봄": 1,
+          "지역소멸·인구": 0,
+          "교육혁신·특구": 0
+        }
+      },
+      {
+        "from": "2026-12-19",
+        "to": "2026-12-25",
+        "total": 0,
+        "topics": {
+          "통폐합·적정규모": 0,
+          "교육재정": 0,
+          "교원·정원": 0,
+          "통학·돌봄": 0,
+          "지역소멸·인구": 0,
+          "교육혁신·특구": 0
+        }
+      },
+      {
+        "from": "2026-12-26",
+        "to": "2027-01-01",
+        "total": 0,
+        "topics": {
+          "통폐합·적정규모": 0,
+          "교육재정": 0,
+          "교원·정원": 0,
+          "통학·돌봄": 0,
+          "지역소멸·인구": 0,
+          "교육혁신·특구": 0
+        }
+      }
+    ],
+    "keywords": [
+      {
+        "name": "2027년",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "가족",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "겨울방학",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "공유",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "돌봄까지",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "성과",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "신청",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "안내",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "장애아동",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "조기발견부터",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "초등학생",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "틈새돌봄",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "middot",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      }
+    ],
+    "keywordCloud": [
+      {
+        "name": "2027년",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "가족",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "겨울방학",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "공유",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "돌봄까지",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "성과",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "신청",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "안내",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "장애아동",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "조기발견부터",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "초등학생",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "틈새돌봄",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      },
+      {
+        "name": "middot",
+        "value": 1,
+        "prior": 0,
+        "change": 1
+      }
+    ],
+    "regions": [],
+    "regionSignals": [],
+    "similarity": {
+      "method": "기사 제목 TF-IDF 벡터화 → 코사인 유사도 0.28 이상 묶음",
+      "documents": 2,
+      "clusterCount": 0,
+      "grouped": 0,
+      "unclustered": 2,
+      "threshold": 0.28,
+      "clusters": []
+    },
+    "evidence": [
+      {
+        "id": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794427",
+        "title": "조기발견부터 돌봄까지, 2027년 장애아동&middot;가족 지원 사업 성과 공유",
+        "link": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794427",
+        "publishedAt": "2026-12-18",
+        "press": "보건복지부·대한민국 정책브리핑",
+        "topics": [
+          "통학·돌봄"
+        ]
+      },
+      {
+        "id": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792902",
+        "title": "겨울방학 초등학생 틈새돌봄 신청 안내",
+        "link": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156792902",
+        "publishedAt": "2026-12-09",
+        "press": "보건복지부·대한민국 정책브리핑",
+        "topics": [
+          "통학·돌봄"
+        ]
+      }
+    ],
+    "historyNo": 10
+  },
+  {
     "id": "2026-12-29-public-policy-rolling",
     "sourceKind": "public-policy-rolling",
     "source": "공공누리 제1유형 공식 정책자료 · 3일 주기 분석",
